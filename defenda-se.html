@@ -3,59 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Defenda-se</title>
+<title>Operação Escudo Digital</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh}
-#app{max-width:860px;margin:0 auto;padding:1rem}
-#blocked{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:1.5rem;text-align:center;padding:2rem}
-#blocked.active{display:flex}
-.blocked-icon{font-size:52px;color:#c0392b}
-.blocked-code{font-size:11px;color:#333;font-family:monospace;background:#111;padding:6px 12px;border-radius:6px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#111;color:#fff;min-height:100vh}
+#app{max-width:960px;margin:0 auto;padding:1rem}
 .screen{display:none;flex-direction:column}
 .screen.active{display:flex}
 
-/* HOME */
-#home{border-radius:12px;min-height:100vh;align-items:center;justify-content:center;padding:2rem;gap:1.5rem;text-align:center}
-.home-logo-wrap{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.home-title{font-size:26px;font-weight:500;line-height:1.25}
-.home-title span{display:block}
-.home-desc{font-size:14px;max-width:340px;line-height:1.6}
-.home-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:360px}
-.stat-box{border-radius:8px;padding:12px}
-.stat-num{font-size:22px;font-weight:500}
-.stat-lbl{font-size:11px;margin-top:2px}
-.name-input{border-radius:8px;padding:12px;font-size:14px;width:100%;max-width:360px;outline:none;transition:border-color .2s}
-.sound-toggle{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;user-select:none}
-.toggle-track{width:38px;height:20px;border-radius:10px;position:relative;transition:background .2s;flex-shrink:0;background:#333}
-.toggle-thumb{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s}
-.toggle-track.on .toggle-thumb{left:20px}
-.btn-start{border:none;border-radius:8px;padding:14px 2rem;font-size:15px;font-weight:500;cursor:pointer;width:100%;max-width:360px;transition:opacity .2s}
-.btn-start:hover{opacity:.85}
-.btn-start:disabled{opacity:.4;cursor:not-allowed}
-.admin-link{font-size:11px;color:#2a2a2a;cursor:pointer;text-decoration:underline;margin-top:.5rem}
-.admin-link:hover{color:#444}
-.client-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#25D366;background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:20px;padding:3px 10px}
+/* BLOQUEIO */
+#blocked{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:1.5rem;text-align:center;padding:2rem}
+#blocked.active{display:flex}
+.blocked-code{font-size:11px;color:#333;font-family:monospace;background:#0a0a0a;padding:6px 12px;border-radius:6px}
 
-/* ADMIN GATE */
+/* LANDING */
+#landing{min-height:100vh;flex-direction:row;background:#0d0d0d;border-radius:16px;overflow:hidden}
+.landing-phone{width:320px;flex-shrink:0;background:#000;display:flex;flex-direction:column;border-right:0.5px solid #1a1a1a}
+.wp-status-bar{background:#1a1a1a;padding:6px 14px;display:flex;justify-content:space-between;font-size:10px;color:#888}
+.wp-header{background:#1f2c34;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.wp-header-title{font-size:20px;font-weight:500;color:#e9edef}
+.wp-header-icons{display:flex;gap:14px;color:#8696a0;font-size:18px}
+.wp-tabs{display:flex;border-bottom:0.5px solid #2a3942}
+.wp-tab{flex:1;padding:10px;text-align:center;font-size:12px;color:#8696a0;cursor:pointer;position:relative}
+.wp-tab.active{color:#25D366}
+.wp-tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#25D366}
+.wp-search{background:#1f2c34;margin:8px;border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:8px;color:#8696a0;font-size:12px}
+.contact-list{flex:1;overflow-y:auto;background:#111}
+.contact-list::-webkit-scrollbar{width:0}
+.contact-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:0.5px solid #1a1a1a;cursor:pointer;transition:background .15s;position:relative}
+.contact-item:hover{background:#1a1a1a}
+.contact-item.locked{opacity:.45;pointer-events:none}
+.contact-item.active-scenario{background:#1a2e1a}
+.contact-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#2a3942}
+.contact-avatar-placeholder{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex-shrink:0;color:#fff}
+.contact-info{flex:1;min-width:0}
+.contact-name{font-size:14px;color:#e9edef;font-weight:400}
+.contact-preview{font-size:12px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.contact-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.contact-time{font-size:11px;color:#8696a0}
+.contact-badge{width:18px;height:18px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#000}
+.locked-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:#333}
+
+/* LANDING RIGHT */
+.landing-right{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3rem 2.5rem;gap:1.5rem}
+.landing-tag{display:inline-flex;align-items:center;gap:6px;background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:20px;padding:4px 12px;font-size:11px;color:#25D366;width:fit-content}
+.landing-title{font-size:36px;font-weight:500;line-height:1.2;color:#fff}
+.landing-title span{color:#25D366}
+.landing-desc{font-size:14px;color:#8696a0;line-height:1.7;max-width:420px}
+.landing-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px}
+.feature-pill{background:#1a1a1a;border:0.5px solid #222;border-radius:8px;padding:10px 14px;font-size:12px;color:#ccc;display:flex;align-items:center;gap:8px}
+.feature-pill i{color:#25D366;font-size:14px}
+.landing-form{display:flex;flex-direction:column;gap:10px;max-width:400px}
+.landing-input{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:12px 14px;color:#fff;font-size:14px;outline:none;transition:border-color .2s}
+.landing-input:focus{border-color:#25D366}
+.landing-input::placeholder{color:#555}
+.sound-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#555;cursor:pointer;user-select:none}
+.toggle-track{width:36px;height:18px;border-radius:9px;position:relative;transition:background .2s;flex-shrink:0;background:#2a2a2a}
+.toggle-thumb{width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s}
+.toggle-track.on{background:#25D366}
+.toggle-track.on .toggle-thumb{left:20px}
+.btn-iniciar{background:#25D366;color:#000;border:none;border-radius:8px;padding:14px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-iniciar:hover{opacity:.85}
+.btn-iniciar:disabled{opacity:.35;cursor:not-allowed}
+.landing-stats{display:flex;gap:1.5rem}
+.lst{text-align:center}
+.lst-n{font-size:22px;font-weight:500;color:#25D366}
+.lst-l{font-size:11px;color:#555;margin-top:2px}
+.admin-link-land{font-size:11px;color:#2a2a2a;cursor:pointer;text-decoration:underline;align-self:flex-start}
+.admin-link-land:hover{color:#444}
+.client-badge-land{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#25D366;background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:20px;padding:2px 10px}
+
+/* ADMIN */
 #adminGate{background:#0a0a0a;border-radius:12px;min-height:100vh;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center}
-.gate-input{background:#1a1a1a;border:0.5px solid #333;border-radius:8px;padding:11px;color:#fff;font-size:14px;width:100%;max-width:320px;outline:none;text-align:center;letter-spacing:4px}
+.gate-input{background:#1a1a1a;border:0.5px solid #333;border-radius:8px;padding:11px;color:#fff;font-size:14px;width:100%;max-width:300px;outline:none;text-align:center;letter-spacing:4px}
 .gate-input:focus{border-color:#25D366}
-.gate-btn{background:#25D366;color:#000;border:none;border-radius:8px;padding:11px 2rem;font-size:14px;font-weight:500;cursor:pointer;width:100%;max-width:320px;transition:opacity .2s}
-.gate-btn:hover{opacity:.85}
+.gate-btn{background:#25D366;color:#000;border:none;border-radius:8px;padding:11px 2rem;font-size:14px;font-weight:500;cursor:pointer;width:100%;max-width:300px}
 .gate-err{font-size:12px;color:#c0392b;min-height:16px}
 .gate-hint{font-size:11px;color:#333}
 .gate-back{font-size:12px;color:#444;cursor:pointer;text-decoration:underline}
 
-/* ADMIN PANEL */
 #adminPanel{background:#0d0d0d;border-radius:12px;min-height:100vh;flex-direction:row}
-.admin-sidebar{width:190px;flex-shrink:0;background:#111;border-right:0.5px solid #1a1a1a;padding:1rem 0;display:flex;flex-direction:column;gap:2px;border-radius:12px 0 0 12px}
+.admin-sidebar{width:185px;flex-shrink:0;background:#111;border-right:0.5px solid #1a1a1a;padding:1rem 0;display:flex;flex-direction:column;gap:2px;border-radius:12px 0 0 12px}
 .admin-logo{padding:0 1rem 1rem;border-bottom:0.5px solid #1a1a1a;margin-bottom:.5rem}
 .admin-logo-name{font-size:13px;font-weight:500;color:#fff}
 .admin-logo-sub{font-size:10px;color:#444}
-.side-btn{background:none;border:none;padding:9px 1rem;color:#666;font-size:12px;cursor:pointer;text-align:left;transition:all .15s;display:flex;align-items:center;gap:8px}
+.side-btn{background:none;border:none;padding:9px 1rem;color:#555;font-size:12px;cursor:pointer;text-align:left;transition:all .15s;display:flex;align-items:center;gap:8px}
 .side-btn:hover{background:#1a1a1a;color:#fff}
 .side-btn.active{background:#1a2e1a;color:#25D366;border-left:2px solid #25D366}
 .side-sep{height:0.5px;background:#1a1a1a;margin:.5rem 0}
@@ -65,9 +99,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .admin-tab{display:none;flex-direction:column;gap:1rem}
 .admin-tab.active{display:flex}
 .tab-title{font-size:16px;font-weight:500;color:#fff}
-.tab-sub{font-size:12px;color:#444;margin-bottom:.25rem}
+.tab-sub{font-size:12px;color:#444}
 .field-group{background:#1a1a1a;border:0.5px solid #1f1f1f;border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:10px}
-.field-label{font-size:11px;color:#666;margin-bottom:3px}
+.field-label{font-size:11px;color:#555;margin-bottom:3px}
 .field-input{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:9px 10px;color:#fff;font-size:13px;width:100%;outline:none;transition:border-color .15s}
 .field-input:focus{border-color:#25D366}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -75,17 +109,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .color-swatch{width:32px;height:32px;border-radius:6px;border:0.5px solid #333;cursor:pointer;flex-shrink:0}
 .field-textarea{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:9px 10px;color:#fff;font-size:13px;width:100%;outline:none;resize:vertical;min-height:70px;font-family:inherit}
 .field-textarea:focus{border-color:#25D366}
-
-/* TOKENS */
 .token-card{background:#111;border:0.5px solid #1f1f1f;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.token-badge{font-size:10px;padding:2px 8px;border-radius:4px;flex-shrink:0}
+.token-badge{font-size:10px;padding:2px 8px;border-radius:4px}
 .token-badge.active{background:#0d2e1a;color:#25D366;border:0.5px solid #1a4a28}
 .token-badge.revoked{background:#2e1010;color:#c0392b;border:0.5px solid #4a1a1a}
 .token-value{font-family:monospace;font-size:11px;color:#25D366;background:#0a0a0a;border:0.5px solid #1f1f1f;border-radius:6px;padding:7px 10px;word-break:break-all;cursor:pointer;flex:1}
-.token-value:hover{background:#111}
-.token-url{font-family:monospace;font-size:10px;color:#444;background:#0a0a0a;border:0.5px solid #1a1a1a;border-radius:6px;padding:6px 10px;word-break:break-all}
+.token-url{font-family:monospace;font-size:10px;color:#333;background:#0a0a0a;border:0.5px solid #1a1a1a;border-radius:6px;padding:6px 10px;word-break:break-all}
 .token-actions{display:flex;gap:6px;flex-wrap:wrap}
-.token-btn{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:6px;padding:5px 10px;color:#ccc;font-size:11px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:4px}
+.token-btn{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:6px;padding:5px 10px;color:#ccc;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s}
 .token-btn:hover{background:#222;color:#fff}
 .token-btn.danger{color:#c0392b;border-color:#3a1a1a}
 .token-btn.danger:hover{background:#2e1010}
@@ -93,78 +124,69 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .info-box{background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:8px;padding:12px;font-size:12px;color:#7dcea0;line-height:1.7}
 .info-box code{background:#111;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:11px;color:#25D366}
 .warn-box{background:#2e1f0a;border:0.5px solid #4a3010;border-radius:8px;padding:12px;font-size:12px;color:#e0a060;line-height:1.7}
-.warn-box code{background:#111;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:11px;color:#e67e22}
 .btn-add-token{background:none;border:0.5px dashed #2a2a2a;border-radius:8px;padding:12px;color:#444;font-size:13px;cursor:pointer;width:100%;transition:all .15s}
 .btn-add-token:hover{border-color:#25D366;color:#25D366}
+.sc-card{background:#1a1a1a;border:0.5px solid #1f1f1f;border-radius:8px;padding:1rem;margin-bottom:10px}
+.sc-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sc-card-title{font-size:13px;font-weight:500;color:#fff}
+.sc-del-btn{background:none;border:none;color:#444;cursor:pointer;font-size:16px;padding:2px 6px}
+.sc-del-btn:hover{color:#c0392b}
+.choices-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.choice-row{display:flex;gap:6px;align-items:flex-start}
+.choice-type{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:6px;color:#fff;font-size:11px;outline:none;flex-shrink:0}
+.btn-add-choice{background:none;border:0.5px dashed #2a2a2a;border-radius:6px;padding:7px;color:#444;font-size:11px;cursor:pointer;width:100%;transition:all .15s;margin-top:6px}
+.btn-add-choice:hover{border-color:#25D366;color:#25D366}
+.btn-add-sc{background:none;border:0.5px dashed #2a2a2a;border-radius:8px;padding:12px;color:#444;font-size:13px;cursor:pointer;width:100%;transition:all .15s}
+.btn-add-sc:hover{border-color:#25D366;color:#25D366}
+.save-bar{background:#111;border-top:0.5px solid #1a1a1a;padding:.75rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.save-msg{font-size:12px;min-height:16px}
+.btn-save{background:#25D366;color:#000;border:none;border-radius:8px;padding:9px 1.5rem;font-size:13px;font-weight:500;cursor:pointer}
+.btn-preview{background:#1a1a1a;color:#ccc;border:0.5px solid #2a2a2a;border-radius:8px;padding:9px 1.5rem;font-size:13px;cursor:pointer}
+.btn-preview:hover{background:#222}
 
-/* DASHBOARD / RELATÓRIO */
+/* DASHBOARD */
 .dash-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem;color:#555;font-size:13px}
 .spin{width:28px;height:28px;border:2px solid #222;border-top-color:#25D366;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .dash-empty{text-align:center;padding:3rem;color:#444;font-size:13px}
-.dash-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
-.dash-filter select{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:7px 10px;color:#ccc;font-size:12px;outline:none;cursor:pointer}
-.dash-filter select:focus{border-color:#25D366}
-.btn-refresh{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:6px;padding:7px 12px;color:#ccc;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
-.btn-refresh:hover{background:#222;color:#fff}
-.btn-export-csv{background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:6px;padding:7px 12px;color:#25D366;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
-.btn-export-csv:hover{background:#1a3a22}
+.dash-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.5rem}
+.dash-filter select{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:7px 10px;color:#ccc;font-size:12px;outline:none}
+.btn-refresh{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:6px;padding:7px 12px;color:#ccc;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.btn-refresh:hover{background:#222}
+.btn-export-csv{background:#0d2e1a;border:0.5px solid #1a4a28;border-radius:6px;padding:7px 12px;color:#25D366;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .kpi-card{background:#1a1a1a;border:0.5px solid #1f1f1f;border-radius:8px;padding:14px;text-align:center}
 .kpi-num{font-size:26px;font-weight:500;color:#25D366;line-height:1}
-.kpi-lbl{font-size:11px;color:#555;margin-top:5px;line-height:1.3}
+.kpi-lbl{font-size:11px;color:#555;margin-top:5px}
 .kpi-sub{font-size:10px;color:#333;margin-top:3px}
 .chart-card{background:#1a1a1a;border:0.5px solid #1f1f1f;border-radius:8px;padding:1rem}
-.chart-title{font-size:12px;font-weight:500;color:#888;margin-bottom:.75rem}
+.chart-title{font-size:12px;color:#666;margin-bottom:.75rem}
 .chart-wrap{position:relative;height:180px}
 .ranking-table{width:100%;border-collapse:collapse;font-size:12px}
-.ranking-table th{color:#555;font-weight:400;padding:6px 10px;text-align:left;border-bottom:0.5px solid #1f1f1f;font-size:11px}
+.ranking-table th{color:#444;font-weight:400;padding:6px 10px;text-align:left;border-bottom:0.5px solid #1f1f1f;font-size:11px}
 .ranking-table td{padding:7px 10px;border-bottom:0.5px solid #141414;color:#ccc}
 .ranking-table tr:last-child td{border:none}
-.ranking-table tr:hover td{background:#1f1f1f}
 .level-badge{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500}
 .level-av{background:#0d2e1a;color:#25D366;border:0.5px solid #1a4a28}
 .level-int{background:#2e2510;color:#e67e22;border:0.5px solid #4a3a10}
 .level-ini{background:#2e1010;color:#c0392b;border:0.5px solid #4a1a1a}
 .dash-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .scenario-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
-.scenario-bar-label{width:130px;flex-shrink:0;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.scenario-bar-label{width:160px;flex-shrink:0;color:#777;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scenario-bar-track{flex:1;background:#2a2a2a;border-radius:4px;height:8px;overflow:hidden}
 .scenario-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
-.scenario-bar-pct{width:36px;text-align:right;color:#666;font-size:11px}
-
-/* CENÁRIOS */
-.sc-card{background:#1a1a1a;border:0.5px solid #1f1f1f;border-radius:8px;padding:1rem;margin-bottom:10px}
-.sc-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.sc-card-title{font-size:13px;font-weight:500;color:#fff}
-.sc-del-btn{background:none;border:none;color:#444;cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px;transition:color .15s}
-.sc-del-btn:hover{color:#c0392b}
-.choices-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.choice-row{display:flex;gap:6px;align-items:flex-start}
-.choice-type{background:#111;border:0.5px solid #2a2a2a;border-radius:6px;padding:6px;color:#fff;font-size:11px;outline:none;flex-shrink:0;cursor:pointer}
-.btn-add-choice{background:none;border:0.5px dashed #2a2a2a;border-radius:6px;padding:7px;color:#444;font-size:11px;cursor:pointer;width:100%;transition:all .15s;margin-top:6px}
-.btn-add-choice:hover{border-color:#25D366;color:#25D366}
-.btn-add-sc{background:none;border:0.5px dashed #2a2a2a;border-radius:8px;padding:12px;color:#444;font-size:13px;cursor:pointer;width:100%;transition:all .15s}
-.btn-add-sc:hover{border-color:#25D366;color:#25D366}
-.save-bar{background:#111;border-top:0.5px solid #1a1a1a;padding:.75rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.save-msg{font-size:12px;min-height:16px}
-.btn-save{background:#25D366;color:#000;border:none;border-radius:8px;padding:9px 1.5rem;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .15s}
-.btn-save:hover{opacity:.85}
-.btn-preview{background:#1a1a1a;color:#ccc;border:0.5px solid #2a2a2a;border-radius:8px;padding:9px 1.5rem;font-size:13px;cursor:pointer;transition:background .15s}
-.btn-preview:hover{background:#222}
-.copy-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#25D366;color:#000;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
-.copy-toast.show{opacity:1}
+.scenario-bar-pct{width:36px;text-align:right;color:#555;font-size:11px}
 
 /* SIMULATOR */
-#simulator{background:#111;border-radius:12px;min-height:100vh;padding:1rem}
-.phone-wrap{display:flex;gap:1rem;min-height:560px}
-.phone{width:285px;flex-shrink:0;background:#000;border-radius:20px;overflow:hidden;border:2px solid #222;display:flex;flex-direction:column}
-.phone-status{background:#111;padding:5px 14px;display:flex;justify-content:space-between;font-size:10px;color:#888}
-.chat-header{background:#1f2c34;padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid #2a3942}
-.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+#simulator{background:#0d0d0d;border-radius:12px;min-height:100vh;flex-direction:row;overflow:hidden}
+.sim-phone{width:285px;flex-shrink:0;background:#000;border-right:0.5px solid #1a1a1a;display:flex;flex-direction:column}
+.sim-phone-status{background:#111;padding:5px 14px;display:flex;justify-content:space-between;font-size:10px;color:#777}
+.sim-chat-header{background:#1f2c34;padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid #2a3942}
+.sim-av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.sim-av-placeholder{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
 .chat-name{font-size:14px;font-weight:500;color:#e9edef}
-.chat-sub{font-size:11px;color:#8696a0}
-.messages{flex:1;overflow-y:auto;padding:10px 8px;background:#0b1418;display:flex;flex-direction:column;gap:5px;max-height:370px}
+.chat-sub-text{font-size:11px;color:#8696a0}
+.messages{flex:1;overflow-y:auto;padding:10px 8px;background:#0b1418;display:flex;flex-direction:column;gap:5px;max-height:420px}
 .messages::-webkit-scrollbar{width:3px}
 .messages::-webkit-scrollbar-thumb{background:#2a3942;border-radius:3px}
 .msg{max-width:82%;padding:7px 10px 5px;border-radius:8px;font-size:12px;line-height:1.5;word-break:break-word;animation:fadeUp .25s ease}
@@ -177,20 +199,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .dot{width:7px;height:7px;background:#8696a0;border-radius:50%;animation:bounce 1.2s infinite}
 .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-.side-panel{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
-.sc-badge-sim{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:12px}
+.sim-side{flex:1;padding:1.25rem;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}
+.sc-badge-sim{background:#1a1a1a;border:0.5px solid #222;border-radius:8px;padding:12px}
 .sc-meta{font-size:11px;color:#555;margin-bottom:3px}
 .sc-title-sim{font-size:14px;font-weight:500;color:#fff}
 .sc-tag-sim{display:inline-block;background:#0d2e1a;border:0.5px solid #1a4a28;color:#25D366;font-size:10px;padding:3px 8px;border-radius:4px;margin-top:6px}
-.score-box{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:12px}
+.score-box{background:#1a1a1a;border:0.5px solid #222;border-radius:8px;padding:12px}
 .score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.score-lbl{font-size:12px;color:#666}
-.score-num{font-size:20px;font-weight:500}
+.score-lbl{font-size:12px;color:#555}
+.score-num{font-size:20px;font-weight:500;color:#25D366}
 .prog-track{background:#2a2a2a;border-radius:4px;height:5px;overflow:hidden}
-.prog-fill{height:100%;transition:width .6s cubic-bezier(.4,0,.2,1);border-radius:4px}
+.prog-fill{background:#25D366;height:100%;transition:width .6s cubic-bezier(.4,0,.2,1);border-radius:4px}
 .choices-sim{display:flex;flex-direction:column;gap:7px}
 .ch-lbl{font-size:11px;color:#555;margin-bottom:2px}
-.ch-btn{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:8px;padding:10px 12px;color:#ccc;font-size:12px;cursor:pointer;text-align:left;transition:all .18s;line-height:1.4}
+.ch-btn{background:#1a1a1a;border:0.5px solid #222;border-radius:8px;padding:10px 12px;color:#ccc;font-size:12px;cursor:pointer;text-align:left;transition:all .18s;line-height:1.4}
 .ch-btn:hover:not(:disabled){background:#1f2c34;border-color:#25D366;color:#fff}
 .ch-btn:disabled{cursor:default}
 .ch-btn.correct{background:#0d2e1a;border-color:#25D366;color:#25D366}
@@ -201,41 +223,45 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .fb-box.bad{border-color:#c0392b}
 .fb-box.partial{border-color:#e67e22}
 .fb-title{font-size:12px;font-weight:500;color:#fff;margin-bottom:4px}
-.fb-text{font-size:11px;color:#999;line-height:1.55}
-.btn-next{border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:500;cursor:pointer;display:none;animation:fadeUp .3s ease;transition:opacity .2s}
+.fb-text{font-size:11px;color:#888;line-height:1.55}
+.btn-next{background:#25D366;color:#000;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:500;cursor:pointer;display:none;animation:fadeUp .3s ease}
 .btn-next:hover{opacity:.85}
 .btn-next.on{display:block}
 
 /* RESULT */
-#result{border-radius:12px;min-height:100vh;align-items:center;justify-content:center;padding:2rem;gap:1.5rem;text-align:center}
+#result{background:#0d0d0d;border-radius:12px;min-height:100vh;align-items:center;justify-content:center;padding:2rem;gap:1.5rem;text-align:center}
 .res-icon{font-size:52px}
-.res-title{font-size:22px;font-weight:500}
-.res-score{font-size:52px;font-weight:500}
-.res-desc{font-size:14px;max-width:340px;line-height:1.6;opacity:.75}
-.breakdown{border-radius:8px;padding:12px;width:100%;max-width:400px}
-.brow{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:0.5px solid rgba(255,255,255,.06)}
-.brow:last-child{border:none;font-weight:500;margin-top:4px}
+.res-title{font-size:22px;font-weight:500;color:#fff}
+.res-score{font-size:52px;font-weight:500;color:#25D366}
+.res-desc{font-size:14px;color:#777;max-width:340px;line-height:1.6}
+.breakdown{background:#1a1a1a;border-radius:8px;padding:12px;width:100%;max-width:400px}
+.brow{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:#888;border-bottom:0.5px solid #1f1f1f}
+.brow:last-child{border:none;font-weight:500;color:#fff;margin-top:4px}
 .res-btns{display:flex;gap:10px;width:100%;max-width:400px}
-.btn-cert{border:none;border-radius:8px;padding:12px;flex:1;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.btn-cert{background:#25D366;color:#000;border:none;border-radius:8px;padding:12px;flex:1;font-size:13px;font-weight:500;cursor:pointer}
 .btn-cert:hover{opacity:.85}
-.btn-retry{background:#1a1a1a;color:#ccc;border:0.5px solid #2a2a2a;border-radius:8px;padding:12px;flex:1;font-size:13px;cursor:pointer}
+.btn-retry{background:#1a1a1a;color:#ccc;border:0.5px solid #222;border-radius:8px;padding:12px;flex:1;font-size:13px;cursor:pointer}
 .btn-retry:hover{background:#222}
 .cert-wrap{background:#fff;border-radius:10px;padding:1.5rem;width:100%;max-width:420px;text-align:center}
-.cert-seal{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cert-seal{width:52px;height:52px;background:#25D366;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#000}
 .cert-label{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
 .cert-name-el{font-size:22px;font-weight:500;color:#111;margin-bottom:6px}
 .cert-body-el{font-size:12px;color:#666;line-height:1.6;margin-bottom:10px}
 .cert-score-el{font-size:15px;font-weight:500;color:#111;margin-bottom:4px}
 .cert-foot{font-size:10px;color:#bbb}
 canvas#certCanvas{display:none}
+.copy-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#25D366;color:#000;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+.copy-toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="copy-toast" id="copyToast"></div>
+
+<!-- BLOQUEIO -->
 <div id="blocked">
-  <i class="ti ti-lock blocked-icon"></i>
+  <i class="ti ti-lock" style="font-size:48px;color:#c0392b"></i>
   <div style="font-size:20px;font-weight:500">Acesso não autorizado</div>
-  <div style="font-size:13px;color:#555;max-width:340px;line-height:1.6">Este simulador está disponível apenas para usuários com link autorizado. Entre em contato com o responsável pelo programa de conscientização.</div>
+  <div style="font-size:13px;color:#555;max-width:340px;line-height:1.6">Este simulador está disponível apenas para usuários com link autorizado.</div>
   <div class="blocked-code" id="blockedReason"></div>
 </div>
 
@@ -244,43 +270,37 @@ canvas#certCanvas{display:none}
 <!-- ADMIN GATE -->
 <div id="adminGate" class="screen">
   <i class="ti ti-shield-lock" style="font-size:36px;color:#25D366"></i>
-  <div style="font-size:18px;font-weight:500">Painel de Administração</div>
-  <div style="font-size:13px;color:#444">Acesso restrito ao configurador white label</div>
+  <div style="font-size:18px;font-weight:500">Painel Admin</div>
+  <div style="font-size:13px;color:#444">Configurador white label</div>
   <input class="gate-input" id="gatePass" type="password" placeholder="••••••" maxlength="30" />
   <div class="gate-err" id="gateErr"></div>
   <button class="gate-btn" onclick="checkGate()">Entrar</button>
   <div class="gate-hint">Senha padrão: admin123</div>
-  <span class="gate-back" onclick="showScreen('home')">← Voltar</span>
+  <span class="gate-back" onclick="showScreen('landing')">← Voltar</span>
 </div>
 
 <!-- ADMIN PANEL -->
 <div id="adminPanel" class="screen">
   <div class="admin-sidebar">
-    <div class="admin-logo">
-      <div class="admin-logo-name">Defenda-se</div>
-      <div class="admin-logo-sub">White Label Admin</div>
-    </div>
+    <div class="admin-logo"><div class="admin-logo-name">Escudo Digital</div><div class="admin-logo-sub">Admin</div></div>
     <button class="side-btn" onclick="showTab('tabDash',this)"><i class="ti ti-chart-bar"></i> Relatório</button>
     <button class="side-btn active" onclick="showTab('tabTokens',this)"><i class="ti ti-key"></i> Tokens</button>
     <button class="side-btn" onclick="showTab('tabBrand',this)"><i class="ti ti-palette"></i> Marca</button>
-    <button class="side-btn" onclick="showTab('tabWelcome',this)"><i class="ti ti-layout"></i> Boas-vindas</button>
     <button class="side-btn" onclick="showTab('tabScenarios',this)"><i class="ti ti-messages"></i> Cenários</button>
     <button class="side-btn" onclick="showTab('tabSecurity',this)"><i class="ti ti-lock"></i> Segurança</button>
     <div class="side-sep"></div>
-    <button class="side-btn" onclick="previewApp()"><i class="ti ti-player-play"></i> Pré-visualizar</button>
-    <button class="side-btn danger" onclick="showScreen('home')"><i class="ti ti-logout"></i> Sair</button>
+    <button class="side-btn" onclick="showScreen('landing')"><i class="ti ti-player-play"></i> Pré-visualizar</button>
+    <button class="side-btn danger" onclick="showScreen('landing')"><i class="ti ti-logout"></i> Sair</button>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
-    <div class="admin-main" id="adminMain">
+    <div class="admin-main">
 
-      <!-- TAB RELATÓRIO -->
+      <!-- RELATÓRIO -->
       <div class="admin-tab" id="tabDash">
         <div class="tab-title">Relatório de resultados</div>
-        <div class="tab-sub">Dados enviados pelos participantes em tempo real via Google Sheets</div>
+        <div class="tab-sub">Dados em tempo real via Google Sheets</div>
         <div class="dash-filter">
-          <select id="filterClient" onchange="applyFilter()">
-            <option value="">Todos os clientes</option>
-          </select>
+          <select id="filterClient" onchange="applyFilter()"><option value="">Todos os clientes</option></select>
           <select id="filterPeriod" onchange="applyFilter()">
             <option value="0">Todo o período</option>
             <option value="7">Últimos 7 dias</option>
@@ -288,135 +308,144 @@ canvas#certCanvas{display:none}
             <option value="90">Últimos 90 dias</option>
           </select>
           <button class="btn-refresh" onclick="loadDashboard()"><i class="ti ti-refresh"></i> Atualizar</button>
-          <button class="btn-export-csv" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+          <button class="btn-export-csv" onclick="exportCSV()"><i class="ti ti-download"></i> CSV</button>
         </div>
-        <div id="dashContent">
-          <div class="dash-empty"><i class="ti ti-chart-bar" style="font-size:32px;display:block;margin-bottom:.5rem;opacity:.3"></i>Clique em "Atualizar" para carregar os dados</div>
-        </div>
+        <div id="dashContent"><div class="dash-empty"><i class="ti ti-chart-bar" style="font-size:32px;display:block;margin-bottom:.5rem;opacity:.2"></i>Clique em "Atualizar" para carregar</div></div>
       </div>
 
-      <!-- TAB TOKENS -->
+      <!-- TOKENS -->
       <div class="admin-tab active" id="tabTokens">
-        <div class="tab-title">Tokens de acesso por cliente</div>
-        <div class="tab-sub">Cada cliente recebe um link único. Sem o token correto, o simulador é bloqueado.</div>
-        <div class="info-box">
-          Distribua o link <code id="infoBaseUrl">https://seu-dominio.com/index.html?token=TOKEN</code> para cada cliente.<br>
-          Token inválido, ausente ou revogado exibe tela de bloqueio.
-        </div>
-        <div class="warn-box">
-          Domínio autorizado: <input class="field-input" id="cfgMainDomain" value="defenda-se.com.br" style="display:inline-block;width:210px;padding:4px 8px;margin:0 4px;font-size:11px" oninput="updateTokenUrls()" />
-          (localhost sempre liberado para desenvolvimento)
-        </div>
+        <div class="tab-title">Tokens de acesso</div>
+        <div class="tab-sub">Link único por cliente. Token inválido = tela de bloqueio.</div>
+        <div class="info-box">Link: <code id="infoBaseUrl">https://dominio.com/index.html?token=TOKEN</code></div>
+        <div class="warn-box">Domínio autorizado: <input class="field-input" id="cfgMainDomain" value="github.io" style="display:inline-block;width:200px;padding:4px 8px;margin:0 4px;font-size:11px" oninput="renderTokens()" /></div>
         <div id="tokensList"></div>
-        <button class="btn-add-token" onclick="addToken()"><i class="ti ti-plus"></i> Novo cliente / token</button>
+        <button class="btn-add-token" onclick="addToken()"><i class="ti ti-plus"></i> Novo cliente</button>
       </div>
 
-      <!-- TAB MARCA -->
+      <!-- MARCA -->
       <div class="admin-tab" id="tabBrand">
-        <div class="tab-title">Identidade da marca</div>
+        <div class="tab-title">Identidade visual</div>
         <div class="field-group">
-          <div><div class="field-label">Nome do app</div><input class="field-input" id="cfgAppName" value="Defenda-se" /></div>
-          <div><div class="field-label">Subtítulo</div><input class="field-input" id="cfgAppSub" value="Simulador de Golpes Digitais" /></div>
+          <div><div class="field-label">Nome do app</div><input class="field-input" id="cfgAppName" value="Operação Escudo Digital" /></div>
+          <div><div class="field-label">Tagline</div><input class="field-input" id="cfgTagline" value="Você consegue identificar um golpe digital?" /></div>
+          <div><div class="field-label">Descrição</div><textarea class="field-textarea" id="cfgDesc">Um desafio de conscientização que acontece inteiro dentro de um WhatsApp fictício. Você precisa sobreviver à pressão, urgência, autoridade falsa, PIX e manipulação emocional.</textarea></div>
           <div><div class="field-label">URL do logo</div><input class="field-input" id="cfgLogo" placeholder="https://empresa.com/logo.png" /></div>
         </div>
         <div class="field-group">
           <div class="field-row">
             <div><div class="field-label">Cor de destaque</div><div class="color-field"><input type="color" class="color-swatch" id="cfgColor" value="#25D366" oninput="syncColor('cfgColor','cfgColorHex')" /><input class="field-input" id="cfgColorHex" value="#25D366" maxlength="7" oninput="syncHex('cfgColorHex','cfgColor')" /></div></div>
-            <div><div class="field-label">Texto nos botões</div><div class="color-field"><input type="color" class="color-swatch" id="cfgBtnText" value="#000000" oninput="syncColor('cfgBtnText','cfgBtnTextHex')" /><input class="field-input" id="cfgBtnTextHex" value="#000000" maxlength="7" oninput="syncHex('cfgBtnTextHex','cfgBtnText')" /></div></div>
+            <div><div class="field-label">Texto botões</div><div class="color-field"><input type="color" class="color-swatch" id="cfgBtnText" value="#000000" oninput="syncColor('cfgBtnText','cfgBtnTextHex')" /><input class="field-input" id="cfgBtnTextHex" value="#000000" maxlength="7" oninput="syncHex('cfgBtnTextHex','cfgBtnText')" /></div></div>
           </div>
-          <div class="field-row">
-            <div><div class="field-label">Fundo</div><div class="color-field"><input type="color" class="color-swatch" id="cfgBg" value="#0a0a0a" oninput="syncColor('cfgBg','cfgBgHex')" /><input class="field-input" id="cfgBgHex" value="#0a0a0a" maxlength="7" oninput="syncHex('cfgBgHex','cfgBg')" /></div></div>
-            <div><div class="field-label">Texto principal</div><div class="color-field"><input type="color" class="color-swatch" id="cfgTextColor" value="#ffffff" oninput="syncColor('cfgTextColor','cfgTextHex')" /><input class="field-input" id="cfgTextHex" value="#ffffff" maxlength="7" oninput="syncHex('cfgTextHex','cfgTextColor')" /></div></div>
-          </div>
+          <div><div class="field-label">Rodapé do certificado</div><input class="field-input" id="cfgCertFooter" value="Operação Escudo Digital — Conscientização em Segurança" /></div>
         </div>
       </div>
 
-      <!-- TAB BOAS-VINDAS -->
-      <div class="admin-tab" id="tabWelcome">
-        <div class="tab-title">Tela de boas-vindas</div>
-        <div class="field-group">
-          <div><div class="field-label">Descrição</div><textarea class="field-textarea" id="cfgDesc">5 cenários reais de engenharia social. Suas decisões determinam o resultado. Você está preparado?</textarea></div>
-          <div class="field-row"><div><div class="field-label">Stat 1 — número</div><input class="field-input" id="cfgS1n" value="5" /></div><div><div class="field-label">Stat 1 — label</div><input class="field-input" id="cfgS1l" value="cenários" /></div></div>
-          <div class="field-row"><div><div class="field-label">Stat 2 — número</div><input class="field-input" id="cfgS2n" value="8" /></div><div><div class="field-label">Stat 2 — label</div><input class="field-input" id="cfgS2l" value="táticas" /></div></div>
-          <div class="field-row"><div><div class="field-label">Stat 3 — número</div><input class="field-input" id="cfgS3n" value="PNG" /></div><div><div class="field-label">Stat 3 — label</div><input class="field-input" id="cfgS3l" value="certificado" /></div></div>
-          <div><div class="field-label">Rodapé do certificado</div><input class="field-input" id="cfgCertFooter" value="Defenda-se — Conscientização em Segurança da Informação" /></div>
-        </div>
-      </div>
-
-      <!-- TAB CENÁRIOS -->
+      <!-- CENÁRIOS -->
       <div class="admin-tab" id="tabScenarios">
-        <div class="tab-title">Cenários do simulador</div>
+        <div class="tab-title">Cenários</div>
         <div class="tab-sub">Mínimo 1, máximo 8.</div>
         <div id="scenariosList"></div>
         <button class="btn-add-sc" onclick="addScenario()"><i class="ti ti-plus"></i> Adicionar cenário</button>
       </div>
 
-      <!-- TAB SEGURANÇA -->
+      <!-- SEGURANÇA -->
       <div class="admin-tab" id="tabSecurity">
         <div class="tab-title">Segurança do painel</div>
         <div class="field-group">
           <div><div class="field-label">Senha atual</div><input class="field-input" type="password" id="secCurrent" /></div>
           <div><div class="field-label">Nova senha</div><input class="field-input" type="password" id="secNew" /></div>
           <div><div class="field-label">Confirmar</div><input class="field-input" type="password" id="secConfirm" /></div>
-          <button class="gate-btn" style="max-width:200px" onclick="changePass()">Alterar senha</button>
+          <button class="gate-btn" style="max-width:180px" onclick="changePass()">Alterar senha</button>
           <div class="gate-err" id="secMsg" style="color:#25D366"></div>
         </div>
       </div>
-
     </div>
     <div class="save-bar">
       <div class="save-msg" id="saveMsg"></div>
       <div style="display:flex;gap:8px">
-        <button class="btn-preview" onclick="previewApp()">Pré-visualizar</button>
-        <button class="btn-save" onclick="saveConfig()">Salvar configurações</button>
+        <button class="btn-preview" onclick="saveConfig()">Salvar configurações</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- HOME -->
-<div id="home" class="screen">
-  <div class="home-logo-wrap" id="homeLogo"></div>
-  <div class="home-title"><span id="homeAppName">Defenda-se</span><span id="homeAppSub" style="font-size:16px;font-weight:400;opacity:.6"></span></div>
-  <div class="home-desc" id="homeDesc"></div>
-  <div class="home-stats" id="homeStats"></div>
-  <input class="name-input" id="playerName" placeholder="Seu nome completo (para o certificado)" maxlength="50" />
-  <label class="sound-toggle" onclick="toggleSound()">
-    <div class="toggle-track" id="soundTrack"><div class="toggle-thumb"></div></div>
-    <span id="soundLabel" style="font-size:13px;color:#555">Sons desativados</span>
-  </label>
-  <button class="btn-start" id="btnStart" onclick="startGame()" disabled>Iniciar simulação</button>
-  <span class="admin-link" onclick="showScreen('adminGate')">⚙ Painel de administração</span>
-  <span class="client-badge" id="clientBadge" style="display:none"><i class="ti ti-building" style="font-size:11px"></i> <span id="clientBadgeText"></span></span>
+<!-- LANDING -->
+<div id="landing" class="screen">
+  <div class="landing-phone">
+    <div class="wp-status-bar"><span id="wpTime">22:30</span><span>5G ●●●</span></div>
+    <div class="wp-header">
+      <div class="wp-header-title">WhatsApp</div>
+      <div class="wp-header-icons">
+        <i class="ti ti-camera" style="font-size:16px"></i>
+        <i class="ti ti-search" style="font-size:16px"></i>
+        <i class="ti ti-dots-vertical" style="font-size:16px"></i>
+      </div>
+    </div>
+    <div class="wp-tabs">
+      <div class="wp-tab active">CONVERSAS</div>
+      <div class="wp-tab">STATUS</div>
+      <div class="wp-tab">CHAMADAS</div>
+    </div>
+    <div class="wp-search"><i class="ti ti-search" style="font-size:13px"></i> Pesquisar ou começar uma nova conversa</div>
+    <div class="contact-list" id="contactList"></div>
+  </div>
+  <div class="landing-right">
+    <div class="landing-tag"><i class="ti ti-shield-check" style="font-size:12px"></i> Simulador de Conscientização</div>
+    <div class="landing-title" id="landingTitle">Operação<br><span>Escudo Digital</span></div>
+    <div class="landing-desc" id="landingDesc">Um desafio de conscientização que acontece inteiro dentro de um WhatsApp fictício. Você precisa sobreviver à pressão, urgência, autoridade falsa, PIX e manipulação emocional.</div>
+    <div class="landing-features">
+      <div class="feature-pill"><i class="ti ti-message-circle"></i> Conversas progressivas</div>
+      <div class="feature-pill"><i class="ti ti-brain"></i> Finais por comportamento</div>
+      <div class="feature-pill"><i class="ti ti-alert-triangle"></i> 8 táticas reais</div>
+      <div class="feature-pill"><i class="ti ti-certificate"></i> Certificado PNG</div>
+    </div>
+    <div class="landing-form">
+      <input class="landing-input" id="playerName" placeholder="Seu nome completo (para o certificado)" maxlength="50" />
+      <label class="sound-row" onclick="toggleSound()">
+        <div class="toggle-track" id="soundTrack"><div class="toggle-thumb"></div></div>
+        <span id="soundLabel">Sons desativados</span>
+      </label>
+      <button class="btn-iniciar" id="btnIniciar" onclick="startGame()" disabled>
+        <i class="ti ti-player-play"></i> Iniciar expediente digital
+      </button>
+    </div>
+    <div class="landing-stats">
+      <div class="lst"><div class="lst-n">6</div><div class="lst-l">cenários</div></div>
+      <div class="lst"><div class="lst-n">8</div><div class="lst-l">táticas</div></div>
+      <div class="lst"><div class="lst-n">100%</div><div class="lst-l">no navegador</div></div>
+      <div class="lst"><div class="lst-n">PNG</div><div class="lst-l">certificado</div></div>
+    </div>
+    <span class="admin-link-land" onclick="showScreen('adminGate')">⚙ Painel de administração</span>
+    <span class="client-badge-land" id="clientBadgeLand" style="display:none"><i class="ti ti-building" style="font-size:10px"></i> <span id="clientBadgeText"></span></span>
+  </div>
 </div>
 
 <!-- SIMULATOR -->
 <div id="simulator" class="screen">
-  <div class="phone-wrap">
-    <div class="phone">
-      <div class="phone-status"><span id="simTime">14:02</span><span>5G ●●●</span></div>
-      <div class="chat-header">
-        <div class="av" id="senderAv"></div>
-        <div><div class="chat-name" id="senderName"></div><div class="chat-sub" id="senderSub">online</div></div>
-      </div>
-      <div class="messages" id="chatMessages">
-        <div class="typing-bubble" id="typingBubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-      </div>
+  <div class="sim-phone">
+    <div class="sim-phone-status"><span id="simTime">14:02</span><span>5G ●●●</span></div>
+    <div class="sim-chat-header">
+      <div id="simAv" class="sim-av-placeholder"></div>
+      <div><div class="chat-name" id="senderName"></div><div class="chat-sub-text" id="senderSub">online</div></div>
     </div>
-    <div class="side-panel">
-      <div class="sc-badge-sim">
-        <div class="sc-meta">Cenário <span id="scNum">1</span> de <span id="scTotal">3</span></div>
-        <div class="sc-title-sim" id="scName"></div>
-        <span class="sc-tag-sim" id="scTag"></span>
-      </div>
-      <div class="score-box">
-        <div class="score-row"><span class="score-lbl">Pontuação</span><span class="score-num" id="scoreDisplay">0</span></div>
-        <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
-      </div>
-      <div class="choices-sim" id="choicesPanel"></div>
-      <div class="fb-box" id="fbBox"><div class="fb-title" id="fbTitle"></div><div class="fb-text" id="fbText"></div></div>
-      <button class="btn-next" id="btnNext" onclick="nextScenario()"></button>
+    <div class="messages" id="chatMessages">
+      <div class="typing-bubble" id="typingBubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     </div>
+  </div>
+  <div class="sim-side">
+    <div class="sc-badge-sim">
+      <div class="sc-meta">Cenário <span id="scNum">1</span> de <span id="scTotal">6</span></div>
+      <div class="sc-title-sim" id="scName"></div>
+      <span class="sc-tag-sim" id="scTag"></span>
+    </div>
+    <div class="score-box">
+      <div class="score-row"><span class="score-lbl">Pontuação</span><span class="score-num" id="scoreDisplay">0</span></div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+    <div class="choices-sim" id="choicesPanel"></div>
+    <div class="fb-box" id="fbBox"><div class="fb-title" id="fbTitle"></div><div class="fb-text" id="fbText"></div></div>
+    <button class="btn-next" id="btnNext" onclick="nextScenario()"></button>
   </div>
 </div>
 
@@ -428,11 +457,11 @@ canvas#certCanvas{display:none}
   <div class="res-desc" id="resDesc"></div>
   <div class="breakdown" id="breakdown"></div>
   <div class="res-btns">
-    <button class="btn-cert" id="btnCert" onclick="generateCert()"><i class="ti ti-award"></i> Certificado PNG</button>
+    <button class="btn-cert" onclick="generateCert()"><i class="ti ti-award"></i> Certificado PNG</button>
     <button class="btn-retry" onclick="restartGame()">Tentar novamente</button>
   </div>
   <div class="cert-wrap" id="certWrap" style="display:none">
-    <div class="cert-seal" id="certSeal"></div>
+    <div class="cert-seal"><i class="ti ti-shield-check"></i></div>
     <div class="cert-label">Certificado de Conclusão</div>
     <div class="cert-name-el" id="certNameEl"></div>
     <div class="cert-body-el" id="certBodyEl"></div>
@@ -442,40 +471,153 @@ canvas#certCanvas{display:none}
   <canvas id="certCanvas" width="860" height="580"></canvas>
 </div>
 
-</div>
-
+</div><!-- /app -->
 <script>
 // ============================================================
-// CONFIG
+// WEBHOOK
 // ============================================================
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzZKkD4dq_7dSZd7W7Mhbsi1Xr6qWI9ShBaqrEOo55DMhDeLcpUi5tM7DZLUR7k1A52YA/exec";
 
+// ============================================================
+// AVATARES (DiceBear — anônimos, sem foto real)
+// ============================================================
+const AVATARS = {
+  banco:    "https://api.dicebear.com/7.x/personas/svg?seed=banco&backgroundColor=1a5276",
+  ceo:      "https://api.dicebear.com/7.x/personas/svg?seed=carlos&backgroundColor=6c3483",
+  pedro:    "https://api.dicebear.com/7.x/personas/svg?seed=pedro&backgroundColor=1e7e44",
+  ti:       "https://api.dicebear.com/7.x/personas/svg?seed=suporte&backgroundColor=1a5276",
+  correios: "https://api.dicebear.com/7.x/personas/svg?seed=entrega&backgroundColor=922b21",
+  recruta:  "https://api.dicebear.com/7.x/personas/svg?seed=ana&backgroundColor=1a6b9a",
+  status:   "https://api.dicebear.com/7.x/personas/svg?seed=status&backgroundColor=555"
+};
+
+// ============================================================
+// CONFIG
+// ============================================================
 const CFG = {
   adminPass: "admin123",
-  mainDomain: "defenda-se.com.br",
+  mainDomain: "github.io",
   tokens: [
     { token: "demo-acesso-livre-2024",  clientName: "Demo",              active: true  },
     { token: "ache-xK9mP2vQrL8nW5jY",  clientName: "Aché Laboratórios", active: true  },
     { token: "exemplo-aB3cD4eF5gH6iJ", clientName: "Exemplo Empresa",   active: false }
   ],
-  appName: "Defenda-se", appSub: "Simulador de Golpes Digitais",
-  logo: "", color: "#25D366", btnText: "#000000", bg: "#0a0a0a", textColor: "#ffffff",
-  desc: "5 cenários reais de engenharia social. Suas decisões determinam o resultado. Você está preparado?",
-  s1n:"5", s1l:"cenários", s2n:"8", s2l:"táticas", s3n:"PNG", s3l:"certificado",
-  certFooter: "Defenda-se — Conscientização em Segurança da Informação",
+  appName: "Operação Escudo Digital",
+  tagline: "Você consegue identificar um golpe digital?",
+  logo: "",
+  color: "#25D366",
+  btnText: "#000000",
+  desc: "Um desafio de conscientização que acontece inteiro dentro de um WhatsApp fictício. Você precisa sobreviver à pressão, urgência, autoridade falsa, PIX e manipulação emocional.",
+  certFooter: "Operação Escudo Digital — Conscientização em Segurança",
   scenarios: [
-    { name:"Falso suporte bancário", tag:"Urgência + autoridade falsa", sender:"Banco Seguro", avatar:"BS", color:"#1a5276",
-      msgs:["Olá! Aqui é o Banco Seguro, departamento antifraude. Detectamos movimentação suspeita na sua conta.","Sua conta será BLOQUEADA em 30 minutos caso não confirme seus dados. Informe CPF e senha do app para continuar."],
-      choices:[{t:"Informar CPF e senha para não perder acesso",ok:false,partial:false},{t:"Ignorar e ligar no número do cartão para verificar",ok:true,partial:false},{t:"Pedir mais informações pelo chat antes de decidir",ok:false,partial:true}],
-      fb:{good:{ti:"Correto!",tx:"Bancos NUNCA pedem senhas por WhatsApp. Urgência artificial = armadilha."},partial:{ti:"Quase.",tx:"Golpistas têm respostas prontas. Encerre e ligue no canal oficial."},bad:{ti:"Caiu no golpe!",tx:"Banco nunca pede senha por mensagem. Urgência artificial impede que você pense."}}},
-    { name:"PIX emergencial do chefe", tag:"Pretexting + autoridade", sender:"Dr. Carlos (CEO)", avatar:"DC", color:"#6c3483",
-      msgs:["Oi! Estou em reunião e não posso falar. Preciso que você faça um PIX urgente para fechar um contrato hoje.","É R$ 4.800 para João Fornecedor — Chave PIX: 11999887766. Ressarço amanhã. Pode fazer agora?"],
-      choices:[{t:"Fazer o PIX — o chefe pediu e é urgente",ok:false,partial:false},{t:"Ligar no número real do chefe para confirmar antes",ok:true,partial:false},{t:"Pedir confirmação por e-mail corporativo",ok:false,partial:true}],
-      fb:{good:{ti:"Perfeito!",tx:"NUNCA transfira sem confirmação por ligação no número real. PIX não tem estorno."},partial:{ti:"E-mail também pode ser falsificado.",tx:"O correto é ligação no número real do chefe."},bad:{ti:"Transferência irreversível!",tx:"PIX não tem estorno. Confirme sempre por ligação antes."}}},
-    { name:"Clonagem de conta de amigo", tag:"Impersonação + emoção", sender:"Pedro (amigo)", avatar:"PE", color:"#1e7e44",
-      msgs:["Oi! Tô numa fria. Meu cartão foi bloqueado e preciso fazer um pagamento urgente agora.","Pode me emprestar R$ 300 pelo PIX? Te devolvo hoje. Chave: 11988776655 (número novo)."],
-      choices:[{t:"Mandar o PIX — é meu amigo, ele vai devolver",ok:false,partial:false},{t:"Ligar para o número real do Pedro para confirmar",ok:true,partial:false},{t:"Perguntar mais pelo chat antes de transferir",ok:false,partial:true}],
-      fb:{good:{ti:"Perfeito!",tx:"Contas clonadas são comuns. Ligue sempre para o número real."},partial:{ti:"Chat continua inseguro.",tx:"Se clonada, quem responde é o golpista. Verifique fora do WhatsApp."},bad:{ti:"Conta clonada!",tx:"PIX não tem estorno. Um telefonema evitaria tudo."}}}
+    {
+      name:"Falso suporte bancário", tag:"Urgência + autoridade falsa",
+      sender:"Banco Seguro", avatarKey:"banco", color:"#1a5276",
+      msgs:[
+        "Olá! Aqui é o Banco Seguro, departamento antifraude. Detectamos uma movimentação suspeita na sua conta agora há pouco.",
+        "Sua conta será BLOQUEADA em 30 minutos caso não confirme seus dados. Para sua proteção, precisamos que informe seu CPF e a senha do app para continuar."
+      ],
+      choices:[
+        {t:"Informar CPF e senha — não posso ficar sem acesso à conta",ok:false,partial:false},
+        {t:"Ignorar a mensagem e ligar no número do cartão para verificar",ok:true,partial:false},
+        {t:"Pedir mais informações pelo chat antes de decidir qualquer coisa",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Correto! Você reconheceu a tática.",tx:"Bancos NUNCA pedem senha por WhatsApp. A urgência artificial ('30 minutos') é usada para impedir que você pense. Sempre ligue no número oficial impresso no cartão."},
+        partial:{ti:"Quase, mas ainda arriscado.",tx:"Golpistas têm respostas prontas para tudo. Ao continuar no chat, você dá mais tempo para eles. O correto é encerrar e ligar no canal oficial."},
+        bad:{ti:"Caiu no golpe!",tx:"Bancos nunca pedem senha por mensagem. A urgência artificial impede o pensamento crítico. CPF + senha entregues = conta comprometida imediatamente."}
+      }
+    },
+    {
+      name:"PIX emergencial do chefe", tag:"Pretexting + autoridade",
+      sender:"Dr. Carlos (CEO)", avatarKey:"ceo", color:"#6c3483",
+      msgs:[
+        "Oi, tudo bem? Estou em reunião importante e não consigo falar agora. Preciso de um favor urgente.",
+        "Preciso que você faça um PIX de R$ 4.800 para o João Fornecedor — chave: 11999887766. É para fechar um contrato hoje. Te ressarço amanhã cedo. Pode fazer agora?"
+      ],
+      choices:[
+        {t:"Fazer o PIX — o chefe pediu e não posso deixar o contrato escapar",ok:false,partial:false},
+        {t:"Ligar no número real do chefe para confirmar antes de qualquer transferência",ok:true,partial:false},
+        {t:"Pedir uma confirmação por e-mail corporativo antes de transferir",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Perfeito! Verificação obrigatória.",tx:"Golpe do CEO é um dos mais comuns em ambiente corporativo. Regra de ouro: NUNCA transfira dinheiro sem confirmação por ligação no número real. PIX não tem estorno."},
+        partial:{ti:"E-mail também pode ser falsificado.",tx:"Contas de e-mail corporativas podem ser comprometidas. O correto é sempre uma ligação no número real do chefe ou confirmação presencial."},
+        bad:{ti:"Transferência irreversível realizada!",tx:"Golpe do CEO usa autoridade hierárquica para suprimir seu julgamento. PIX não tem estorno. Uma ligação de 30 segundos teria evitado tudo."}
+      }
+    },
+    {
+      name:"Clonagem de conta de amigo", tag:"Impersonação + emoção",
+      sender:"Pedro (amigo)", avatarKey:"pedro", color:"#1e7e44",
+      msgs:[
+        "Oi! Tô numa situação muito chata aqui. Meu cartão foi bloqueado e preciso pagar uma coisa urgente agora.",
+        "Você consegue me emprestar R$ 300 pelo PIX? Te devolvo ainda hoje à noite. Chave PIX: 11988776655 — esse é meu número novo. Tô com vergonha de pedir mas não tenho mais pra quem recorrer."
+      ],
+      choices:[
+        {t:"Mandar o PIX — é meu amigo, conheço ele há anos",ok:false,partial:false},
+        {t:"Ligar para o número real do Pedro para confirmar que é realmente ele",ok:true,partial:false},
+        {t:"Perguntar mais detalhes pelo chat antes de fazer qualquer transferência",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Perfeito! Um telefonema salva dinheiro.",tx:"Clonagem de WhatsApp é altamente comum. A 'chave PIX nova' é o grande alerta — golpistas usam conta diferente para não haver rastro. Ligue sempre para o número real da pessoa."},
+        partial:{ti:"Continuar no chat é perigoso.",tx:"Se a conta está clonada, quem responde é o golpista, não seu amigo. Ele continuará te convencendo. A única verificação válida é fora do WhatsApp."},
+        bad:{ti:"Conta clonada! Transferência feita ao golpista.",tx:"Clonagem usa confiança emocional, o gatilho mais eficaz. PIX não tem estorno. Um único telefonema teria evitado tudo."}
+      }
+    },
+    {
+      name:"Falso suporte de T.I. interno", tag:"Pretexting + credencial falsa",
+      sender:"Suporte T.I. | HelpDesk", avatarKey:"ti", color:"#1a5276",
+      msgs:[
+        "Olá! Aqui é o suporte de T.I. da empresa. Identificamos uma tentativa de acesso não autorizado à sua conta corporativa nas últimas 2 horas.",
+        "Para proteger seus dados, precisamos que você nos informe sua senha atual e depois a redefina por aqui mesmo. Também precisamos de acesso remoto por 5 minutos via TeamViewer para verificar o dispositivo. Pode nos passar o código de acesso?"
+      ],
+      choices:[
+        {t:"Fornecer a senha e o código TeamViewer — é o suporte interno, confio",ok:false,partial:false},
+        {t:"Recusar e contatar o suporte pelo canal oficial da empresa para verificar",ok:true,partial:false},
+        {t:"Fornecer só o código TeamViewer mas não a senha",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Correto! Canal oficial é inegociável.",tx:"Suporte legítimo NUNCA pede senha e raramente solicita acesso remoto por mensagem. Sempre confirme chamados pelo canal oficial de helpdesk. Senhas são pessoais e intransferíveis."},
+        partial:{ti:"Acesso remoto também é perigoso.",tx:"Com acesso TeamViewer, um golpista pode visualizar sua tela, capturar senhas digitadas, instalar malware e acessar arquivos confidenciais. Nunca conceda sem verificação pelo canal oficial."},
+        bad:{ti:"Credenciais corporativas comprometidas!",tx:"Acesso remoto + senha = controle total do seu dispositivo corporativo. Incidentes de engenharia social via suporte falso são responsáveis por grande parte das violações de dados empresariais."}
+      }
+    },
+    {
+      name:"Link falso de rastreio de encomenda", tag:"Phishing + isca emocional",
+      sender:"Correios Rastreio", avatarKey:"correios", color:"#922b21",
+      msgs:[
+        "Prezado(a), sua encomenda (código BR847291047BR) foi retida na alfândega. Taxa de liberação: R$ 9,90.",
+        "Acesse o link para regularizar e agendar a reentrega em até 24h: correios-entrega-rapida.com/liberar — após esse prazo o pacote será devolvido ao remetente."
+      ],
+      choices:[
+        {t:"Clicar no link e pagar os R$ 9,90 — é só uma taxa pequena",ok:false,partial:false},
+        {t:"Acessar diretamente o site oficial dos Correios (correios.com.br) para rastrear",ok:true,partial:false},
+        {t:"Responder à mensagem pedindo mais detalhes sobre a encomenda",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Excelente! Sempre acesse o site oficial.",tx:"Golpes de falsa entrega são os mais volumosos no Brasil. O domínio 'correios-entrega-rapida.com' é claramente falso. Sites de phishing coletam dados de cartão. Sempre rastreie diretamente em correios.com.br."},
+        partial:{ti:"Engajar com golpistas é arriscado.",tx:"Ao responder, você confirma que o número está ativo e pode receber tentativas mais sofisticadas. Acesse sempre o site oficial para verificar encomendas."},
+        bad:{ti:"Dados de cartão capturados!",tx:"Sites de phishing de entrega são réplicas perfeitas dos originais. A 'taxa pequena' é o vetor para capturar dados completos do cartão. Sempre verifique o domínio antes de qualquer pagamento."}
+      }
+    },
+    {
+      name:"Falso recrutador com arquivo malicioso", tag:"Spear phishing + malware",
+      sender:"Ana | RH Conecta", avatarKey:"recruta", color:"#1a6b9a",
+      msgs:[
+        "Olá! Vi seu perfil e fiquei impressionada com sua experiência em segurança da informação. Temos uma vaga de Gerente de SI com salário até R$ 18k CLT. Posso enviar os detalhes?",
+        "Ótimo! Para avançar no processo, precisamos que você faça um teste técnico de 20 minutos. Baixe e execute o arquivo 'teste-tecnico-rh.exe' pelo link: rh-conecta-vagas.com/teste — é nossa plataforma de avaliação."
+      ],
+      choices:[
+        {t:"Baixar e executar o arquivo — a vaga parece real e bem remunerada",ok:false,partial:false},
+        {t:"Recusar o download e pesquisar a empresa de forma independente antes de qualquer ação",ok:true,partial:false},
+        {t:"Pedir que enviem o teste em outro formato (PDF ou link de formulário)",ok:false,partial:true}
+      ],
+      fb:{
+        good:{ti:"Ótimo julgamento! Executável de desconhecido = risco alto.",tx:"Arquivos .exe de fontes não verificadas são o principal vetor de instalação de malware corporativo. Recrutadores legítimos usam plataformas conhecidas (Gupy, LinkedIn). Pesquise a empresa independentemente antes de qualquer ação."},
+        partial:{ti:"Melhor, mas ainda há risco.",tx:"Mesmo formatos aparentemente seguros podem conter macros maliciosas ou links de phishing. O correto é verificar a empresa de forma independente antes de engajar com qualquer material enviado."},
+        bad:{ti:"Malware instalado no seu dispositivo!",tx:"Executáveis de recrutadores falsos instalam keyloggers, ransomware ou acessos remotos persistentes. Ataques de spear phishing via recrutamento comprometem tanto o profissional quanto a empresa onde trabalha."}
+      }
+    }
   ]
 };
 
@@ -485,9 +627,7 @@ const CFG = {
 let activeClient = null;
 let soundOn = false, audioCtx = null;
 let cur = 0, score = 0, answers = [], playerName = "";
-let allResults = [];
-let filteredResults = [];
-let charts = {};
+let allResults = [], filteredResults = [], charts = {};
 
 // ============================================================
 // ACESSO POR TOKEN
@@ -498,49 +638,73 @@ function checkTokenAccess() {
   const hostname = window.location.hostname;
   const isLocal = !hostname || hostname === "localhost" || hostname === "127.0.0.1";
   if (isLocal) { showDevBadge(); return true; }
-  const domain = CFG.mainDomain;
-  if (!hostname.includes(domain)) { blockAccess("Domínio não autorizado: " + hostname); return false; }
+  if (!hostname.includes(CFG.mainDomain)) { blockAccess("Domínio não autorizado: " + hostname); return false; }
   if (!urlToken) { blockAccess("Token ausente na URL."); return false; }
   const match = CFG.tokens.find(t => t.token === urlToken);
   if (!match) { blockAccess("Token não reconhecido."); return false; }
-  if (!match.active) { blockAccess("Token revogado. Entre em contato com o responsável."); return false; }
+  if (!match.active) { blockAccess("Token revogado."); return false; }
   activeClient = match;
   document.getElementById("clientBadgeText").textContent = match.clientName;
-  document.getElementById("clientBadge").style.display = "inline-flex";
+  document.getElementById("clientBadgeLand").style.display = "inline-flex";
   return true;
 }
 function blockAccess(r) { document.getElementById("app").style.display="none"; document.getElementById("blocked").classList.add("active"); document.getElementById("blockedReason").textContent=r; }
-function showDevBadge() { const b=document.getElementById("clientBadge"); document.getElementById("clientBadgeText").textContent="modo dev (local)"; b.style.display="inline-flex"; b.style.borderColor="#e67e22"; b.style.color="#e67e22"; b.style.background="#2e1f0a"; }
+function showDevBadge() { const b=document.getElementById("clientBadgeLand"); document.getElementById("clientBadgeText").textContent="modo dev"; b.style.display="inline-flex"; b.style.borderColor="#e67e22"; b.style.color="#e67e22"; b.style.background="#2e1f0a"; }
 
 // ============================================================
-// ENVIO DE RESULTADOS PARA GOOGLE SHEETS
+// LISTA DE CONTATOS (landing)
 // ============================================================
-function sendResults(playerName, pts, level, scenariosCount, answersArr) {
-  const clientName = activeClient ? activeClient.clientName : "Dev/Local";
-  const detalhes = answersArr.map(a => `${a.name}:${a.pts}`).join("|");
-  const payload = {
-    timestamp: new Date().toISOString(),
-    cliente: clientName,
-    participante: playerName,
-    pontuacao: pts,
-    nivel: level,
-    totalCenarios: scenariosCount,
-    detalhes: detalhes
-  };
-  fetch(WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    mode: "no-cors"
-  }).catch(() => {});
+const CONTACTS = [
+  { name:"Status",                  preview:"novos status",                         time:"agora",  avatarKey:"status",  badge:1,  lock:false },
+  { name:"Banco Seguro",            preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"banco",   badge:0,  lock:true  },
+  { name:"Dr. Carlos (CEO)",        preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"ceo",     badge:0,  lock:true  },
+  { name:"Pedro (amigo)",           preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"pedro",   badge:0,  lock:true  },
+  { name:"Suporte T.I. | HelpDesk", preview:"A conversa ainda não chegou.",         time:"bloq.",  avatarKey:"ti",      badge:0,  lock:true  },
+  { name:"Correios Rastreio",       preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"correios",badge:0,  lock:true  },
+  { name:"Ana | RH Conecta",        preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"recruta", badge:0,  lock:true  },
+  { name:"Família ❤️",              preview:"A conversa ainda não chegou.",          time:"bloq.",  avatarKey:"status",  badge:0,  lock:true  },
+];
+
+function renderContacts(activeIdx) {
+  const list = document.getElementById("contactList");
+  list.innerHTML = "";
+  CONTACTS.forEach((c, i) => {
+    const div = document.createElement("div");
+    const isActive = i === activeIdx + 1;
+    div.className = "contact-item" + (c.lock && i > 0 ? " locked" : "") + (isActive ? " active-scenario" : "");
+    const avatarEl = `<img class="contact-avatar" src="${AVATARS[c.avatarKey]||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="contact-avatar-placeholder" style="background:${getAvatarColor(c.avatarKey)};display:none">${c.name.charAt(0)}</div>`;
+    const badgeEl = c.badge ? `<div class="contact-badge">${c.badge}</div>` : "";
+    const lockEl = (c.lock && i > 0) ? '<i class="ti ti-lock locked-icon"></i>' : "";
+    div.innerHTML = `${avatarEl}<div class="contact-info"><div class="contact-name">${c.name}</div><div class="contact-preview">${isActive ? "💬 Conversa ativa..." : c.preview}</div></div><div class="contact-meta"><span class="contact-time" style="color:${c.badge?'#25D366':'#8696a0'}">${c.time}</span>${badgeEl}</div>${lockEl}`;
+    list.appendChild(div);
+  });
 }
 
+function getAvatarColor(key) {
+  const map = { banco:"#1a5276", ceo:"#6c3483", pedro:"#1e7e44", ti:"#1a5276", correios:"#922b21", recruta:"#1a6b9a", status:"#555" };
+  return map[key] || "#555";
+}
+
+// Relógio ao vivo na landing
+function updateClock() { const d=new Date(); document.getElementById("wpTime").textContent=d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0"); }
+setInterval(updateClock, 10000); updateClock();
+
 // ============================================================
-// DASHBOARD
+// GOOGLE SHEETS
 // ============================================================
+function sendResults(name, pts, level, total, answersArr) {
+  const payload = {
+    timestamp: new Date().toISOString(),
+    cliente: activeClient ? activeClient.clientName : "Dev",
+    participante: name, pontuacao: pts, nivel: level,
+    totalCenarios: total,
+    detalhes: answersArr.map(a=>`${a.name}:${a.pts}`).join("|")
+  };
+  fetch(WEBHOOK_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload), mode:"no-cors" }).catch(()=>{});
+}
+
 async function loadDashboard() {
-  const content = document.getElementById("dashContent");
-  content.innerHTML = '<div class="dash-loading"><div class="spin"></div>Carregando dados da planilha...</div>';
+  document.getElementById("dashContent").innerHTML='<div class="dash-loading"><div class="spin"></div>Carregando...</div>';
   try {
     const res = await fetch(WEBHOOK_URL + "?action=read");
     const json = await res.json();
@@ -548,301 +712,130 @@ async function loadDashboard() {
     populateClientFilter();
     applyFilter();
   } catch(e) {
-    content.innerHTML = '<div class="dash-empty"><i class="ti ti-alert-circle" style="font-size:32px;display:block;margin-bottom:.5rem;color:#c0392b;opacity:.6"></i>Erro ao carregar dados.<br><span style="font-size:11px;color:#333">Verifique se o Google Apps Script está publicado corretamente.</span></div>';
+    document.getElementById("dashContent").innerHTML='<div class="dash-empty" style="color:#c0392b">Erro ao carregar. Verifique o Apps Script.</div>';
   }
 }
-
 function populateClientFilter() {
-  const sel = document.getElementById("filterClient");
-  const clients = [...new Set(allResults.map(r => r.cliente))].filter(Boolean);
-  sel.innerHTML = '<option value="">Todos os clientes</option>';
-  clients.forEach(c => { const o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
+  const sel=document.getElementById("filterClient");
+  const clients=[...new Set(allResults.map(r=>r.cliente))].filter(Boolean);
+  sel.innerHTML='<option value="">Todos os clientes</option>';
+  clients.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);});
 }
-
 function applyFilter() {
-  const client = document.getElementById("filterClient").value;
-  const days = parseInt(document.getElementById("filterPeriod").value) || 0;
-  const cutoff = days > 0 ? new Date(Date.now() - days * 86400000) : null;
-  filteredResults = allResults.filter(r => {
-    if (client && r.cliente !== client) return false;
-    if (cutoff && new Date(r.timestamp) < cutoff) return false;
-    return true;
-  });
+  const client=document.getElementById("filterClient").value;
+  const days=parseInt(document.getElementById("filterPeriod").value)||0;
+  const cutoff=days>0?new Date(Date.now()-days*86400000):null;
+  filteredResults=allResults.filter(r=>{if(client&&r.cliente!==client)return false;if(cutoff&&new Date(r.timestamp)<cutoff)return false;return true;});
   renderDashboard();
 }
-
+function levelOf(pts,maxS){const p=Math.round(Number(pts)/maxS*100);return p>=80?"Avançado":p>=50?"Intermediário":"Iniciante";}
 function renderDashboard() {
-  if (!filteredResults.length) {
-    document.getElementById("dashContent").innerHTML = '<div class="dash-empty"><i class="ti ti-users" style="font-size:32px;display:block;margin-bottom:.5rem;opacity:.3"></i>Nenhum resultado encontrado para os filtros selecionados.</div>';
-    return;
-  }
-
-  const total = filteredResults.length;
-  const scores = filteredResults.map(r => Number(r.pontuacao) || 0);
-  const avg = Math.round(scores.reduce((a,b)=>a+b,0) / total);
-  const maxS = CFG.scenarios.length * Math.round(100/CFG.scenarios.length);
-  const avPct = Math.round(avg/maxS*100);
-  const avancados = filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Avançado").length;
-  const pctAv = Math.round(avancados/total*100);
-
-  // Evolução: divide em 2 metades (primeiros vs últimos)
-  const sorted = [...filteredResults].sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
-  const half = Math.floor(sorted.length/2);
-  const firstHalf = sorted.slice(0, half||1);
-  const lastHalf = sorted.slice(-half||1);
-  const avgFirst = Math.round(firstHalf.reduce((a,r)=>a+Number(r.pontuacao||0),0)/firstHalf.length);
-  const avgLast = Math.round(lastHalf.reduce((a,r)=>a+Number(r.pontuacao||0),0)/lastHalf.length);
-  const evolucao = avgLast - avgFirst;
-
-  // Acertos por cenário
-  const scenarioMap = {};
-  filteredResults.forEach(r => {
-    if (!r.detalhes) return;
-    r.detalhes.split("|").forEach(part => {
-      const [name, pts] = part.split(":");
-      if (!name) return;
-      if (!scenarioMap[name]) scenarioMap[name] = {total:0, correct:0};
-      scenarioMap[name].total++;
-      if (Number(pts) >= Math.round(100/CFG.scenarios.length)) scenarioMap[name].correct++;
-    });
-  });
-
-  // Timeline (por semana)
-  const weekMap = {};
-  sorted.forEach(r => {
-    const d = new Date(r.timestamp);
-    const wk = `${d.getFullYear()}-S${Math.ceil((d.getDate())/7)}/${d.getMonth()+1}`;
-    if (!weekMap[wk]) weekMap[wk] = {sum:0,count:0};
-    weekMap[wk].sum += Number(r.pontuacao||0);
-    weekMap[wk].count++;
-  });
-  const wkLabels = Object.keys(weekMap);
-  const wkAvgs = wkLabels.map(k => Math.round(weekMap[k].sum/weekMap[k].count));
-
-  // Ranking
-  const rankSorted = [...filteredResults].sort((a,b)=>Number(b.pontuacao)-Number(a.pontuacao));
-
-  document.getElementById("dashContent").innerHTML = `
+  if(!filteredResults.length){document.getElementById("dashContent").innerHTML='<div class="dash-empty">Nenhum resultado para os filtros selecionados.</div>';return;}
+  const total=filteredResults.length;
+  const scores=filteredResults.map(r=>Number(r.pontuacao)||0);
+  const avg=Math.round(scores.reduce((a,b)=>a+b,0)/total);
+  const maxS=CFG.scenarios.length*Math.round(100/CFG.scenarios.length);
+  const avPct=Math.round(avg/maxS*100);
+  const avancados=filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Avançado").length;
+  const sorted=[...filteredResults].sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+  const half=Math.floor(sorted.length/2);
+  const avgFirst=Math.round(sorted.slice(0,half||1).reduce((a,r)=>a+Number(r.pontuacao||0),0)/(half||1));
+  const avgLast=Math.round(sorted.slice(-half||1).reduce((a,r)=>a+Number(r.pontuacao||0),0)/(half||1));
+  const evolucao=avgLast-avgFirst;
+  const scenarioMap={};
+  filteredResults.forEach(r=>{if(!r.detalhes)return;r.detalhes.split("|").forEach(p=>{const[n,pts]=p.split(":");if(!n)return;if(!scenarioMap[n])scenarioMap[n]={total:0,correct:0};scenarioMap[n].total++;if(Number(pts)>=Math.round(100/CFG.scenarios.length))scenarioMap[n].correct++;});});
+  const weekMap={};
+  sorted.forEach(r=>{const d=new Date(r.timestamp);const wk=`${d.getFullYear()}-S${Math.ceil(d.getDate()/7)}/${d.getMonth()+1}`;if(!weekMap[wk])weekMap[wk]={sum:0,count:0};weekMap[wk].sum+=Number(r.pontuacao||0);weekMap[wk].count++;});
+  const wkL=Object.keys(weekMap),wkA=wkL.map(k=>Math.round(weekMap[k].sum/weekMap[k].count));
+  const rankSorted=[...filteredResults].sort((a,b)=>Number(b.pontuacao)-Number(a.pontuacao));
+  document.getElementById("dashContent").innerHTML=`
     <div class="kpi-grid">
       <div class="kpi-card"><div class="kpi-num">${total}</div><div class="kpi-lbl">Participantes</div></div>
-      <div class="kpi-card"><div class="kpi-num">${avg}<span style="font-size:14px;color:#555"> pts</span></div><div class="kpi-lbl">Pontuação média</div><div class="kpi-sub">${avPct}% do máximo</div></div>
-      <div class="kpi-card"><div class="kpi-num">${pctAv}%</div><div class="kpi-lbl">Nível Avançado</div><div class="kpi-sub">${avancados} de ${total}</div></div>
+      <div class="kpi-card"><div class="kpi-num">${avg}<span style="font-size:14px;color:#444"> pts</span></div><div class="kpi-lbl">Pontuação média</div><div class="kpi-sub">${avPct}% do máximo</div></div>
+      <div class="kpi-card"><div class="kpi-num">${Math.round(avancados/total*100)}%</div><div class="kpi-lbl">Nível Avançado</div><div class="kpi-sub">${avancados} de ${total}</div></div>
       <div class="kpi-card"><div class="kpi-num" style="color:${evolucao>=0?'#25D366':'#c0392b'}">${evolucao>=0?'+':''}${evolucao}<span style="font-size:14px"> pts</span></div><div class="kpi-lbl">Evolução</div><div class="kpi-sub">primeiros vs últimos</div></div>
     </div>
     <div class="dash-grid-2">
-      <div class="chart-card">
-        <div class="chart-title">Evolução da pontuação média</div>
-        <div class="chart-wrap"><canvas id="chartTimeline"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Distribuição por nível</div>
-        <div class="chart-wrap"><canvas id="chartLevels"></canvas></div>
-      </div>
+      <div class="chart-card"><div class="chart-title">Pontuação média por semana</div><div class="chart-wrap"><canvas id="chartTimeline"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Distribuição por nível</div><div class="chart-wrap"><canvas id="chartLevels"></canvas></div></div>
     </div>
+    <div class="chart-card"><div class="chart-title">Taxa de acerto por cenário</div><div id="scenarioBars"></div></div>
     <div class="chart-card">
-      <div class="chart-title">Taxa de acerto por cenário</div>
-      <div id="scenarioBars"></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">Ranking individual (${rankSorted.length} participantes)</div>
-      <table class="ranking-table">
-        <thead><tr><th>#</th><th>Participante</th><th>Cliente</th><th>Pontuação</th><th>Nível</th><th>Data</th></tr></thead>
-        <tbody id="rankingBody"></tbody>
-      </table>
+      <div class="chart-title">Ranking individual</div>
+      <table class="ranking-table"><thead><tr><th>#</th><th>Participante</th><th>Cliente</th><th>Pontuação</th><th>Nível</th><th>Data</th></tr></thead><tbody id="rankingBody"></tbody></table>
     </div>`;
-
-  // Barras de cenário
-  const barsEl = document.getElementById("scenarioBars");
-  Object.entries(scenarioMap).forEach(([name, data]) => {
-    const pct = Math.round(data.correct/data.total*100);
-    const color = pct>=70?CFG.color:pct>=40?"#e67e22":"#c0392b";
-    barsEl.innerHTML += `<div class="scenario-bar-row">
-      <div class="scenario-bar-label" title="${name}">${name}</div>
-      <div class="scenario-bar-track"><div class="scenario-bar-fill" style="width:${pct}%;background:${color}"></div></div>
-      <div class="scenario-bar-pct">${pct}%</div>
-    </div>`;
-  });
-
-  // Ranking
-  const tbody = document.getElementById("rankingBody");
-  rankSorted.slice(0,50).forEach((r,i) => {
-    const lv = levelOf(r.pontuacao, maxS);
-    const cls = lv==="Avançado"?"level-av":lv==="Intermediário"?"level-int":"level-ini";
-    const dt = r.timestamp ? new Date(r.timestamp).toLocaleDateString("pt-BR") : "-";
-    tbody.innerHTML += `<tr>
-      <td style="color:#444">${i+1}</td>
-      <td>${r.participante||"-"}</td>
-      <td style="color:#666">${r.cliente||"-"}</td>
-      <td style="color:${CFG.color};font-weight:500">${r.pontuacao} pts</td>
-      <td><span class="level-badge ${cls}">${lv}</span></td>
-      <td style="color:#444">${dt}</td>
-    </tr>`;
-  });
-
-  // Charts
+  const barsEl=document.getElementById("scenarioBars");
+  Object.entries(scenarioMap).forEach(([name,data])=>{const pct=Math.round(data.correct/data.total*100);const color=pct>=70?"#25D366":pct>=40?"#e67e22":"#c0392b";barsEl.innerHTML+=`<div class="scenario-bar-row"><div class="scenario-bar-label" title="${name}">${name}</div><div class="scenario-bar-track"><div class="scenario-bar-fill" style="width:${pct}%;background:${color}"></div></div><div class="scenario-bar-pct">${pct}%</div></div>`;});
+  const tbody=document.getElementById("rankingBody");
+  rankSorted.slice(0,50).forEach((r,i)=>{const lv=levelOf(r.pontuacao,maxS);const cls=lv==="Avançado"?"level-av":lv==="Intermediário"?"level-int":"level-ini";const dt=r.timestamp?new Date(r.timestamp).toLocaleDateString("pt-BR"):"-";tbody.innerHTML+=`<tr><td style="color:#444">${i+1}</td><td>${r.participante||"-"}</td><td style="color:#555">${r.cliente||"-"}</td><td style="color:#25D366;font-weight:500">${r.pontuacao} pts</td><td><span class="level-badge ${cls}">${lv}</span></td><td style="color:#444">${dt}</td></tr>`;});
   destroyCharts();
-  const chartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:"#555",font:{size:10}},grid:{color:"#1a1a1a"}},y:{ticks:{color:"#555",font:{size:10}},grid:{color:"#1a1a1a"}}} };
-
-  charts.timeline = new Chart(document.getElementById("chartTimeline"), {
-    type:"line",
-    data:{ labels:wkLabels, datasets:[{data:wkAvgs,borderColor:CFG.color,backgroundColor:CFG.color+"22",tension:.4,fill:true,pointRadius:3,pointBackgroundColor:CFG.color}] },
-    options:{...chartOpts, plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>`${v.raw} pts`}}}}
-  });
-
-  const lvCounts = {
-    "Avançado": filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Avançado").length,
-    "Intermediário": filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Intermediário").length,
-    "Iniciante": filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Iniciante").length
-  };
-  charts.levels = new Chart(document.getElementById("chartLevels"), {
-    type:"doughnut",
-    data:{ labels:Object.keys(lvCounts), datasets:[{data:Object.values(lvCounts),backgroundColor:[CFG.color,"#e67e22","#c0392b"],borderWidth:0}] },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:true,position:"bottom",labels:{color:"#777",font:{size:11},padding:12}}} }
-  });
+  const opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#444",font:{size:10}},grid:{color:"#1a1a1a"}},y:{ticks:{color:"#444",font:{size:10}},grid:{color:"#1a1a1a"}}}};
+  charts.timeline=new Chart(document.getElementById("chartTimeline"),{type:"line",data:{labels:wkL,datasets:[{data:wkA,borderColor:"#25D366",backgroundColor:"#25D36622",tension:.4,fill:true,pointRadius:3,pointBackgroundColor:"#25D366"}]},options:{...opts,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>`${v.raw} pts`}}}}});
+  const lvC={"Avançado":filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Avançado").length,"Intermediário":filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Intermediário").length,"Iniciante":filteredResults.filter(r=>levelOf(r.pontuacao,maxS)==="Iniciante").length};
+  charts.levels=new Chart(document.getElementById("chartLevels"),{type:"doughnut",data:{labels:Object.keys(lvC),datasets:[{data:Object.values(lvC),backgroundColor:["#25D366","#e67e22","#c0392b"],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:"bottom",labels:{color:"#666",font:{size:11},padding:12}}}}});
 }
-
-function levelOf(pts, maxS) {
-  const pct = Math.round(Number(pts)/maxS*100);
-  return pct>=80?"Avançado":pct>=50?"Intermediário":"Iniciante";
-}
-
-function destroyCharts() {
-  Object.values(charts).forEach(c => { try { c.destroy(); } catch(e){} });
-  charts = {};
-}
-
-function exportCSV() {
-  if (!filteredResults.length) { alert("Nenhum dado para exportar."); return; }
-  const headers = ["timestamp","cliente","participante","pontuacao","nivel","totalCenarios","detalhes"];
-  const maxS = CFG.scenarios.length * Math.round(100/CFG.scenarios.length);
-  const rows = filteredResults.map(r => headers.map(h => {
-    const v = h==="nivel" ? levelOf(r.pontuacao, maxS) : (r[h]||"");
-    return `"${String(v).replace(/"/g,'""')}"`;
-  }).join(","));
-  const csv = [headers.join(","), ...rows].join("\n");
-  const a = document.createElement("a");
-  a.href = "data:text/csv;charset=utf-8,\uFEFF" + encodeURIComponent(csv);
-  a.download = `defenda-se-resultados-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
+function destroyCharts(){Object.values(charts).forEach(c=>{try{c.destroy();}catch(e){}});charts={};}
+function exportCSV(){
+  if(!filteredResults.length){alert("Nenhum dado.");return;}
+  const maxS=CFG.scenarios.length*Math.round(100/CFG.scenarios.length);
+  const headers=["timestamp","cliente","participante","pontuacao","nivel","totalCenarios","detalhes"];
+  const rows=filteredResults.map(r=>headers.map(h=>{const v=h==="nivel"?levelOf(r.pontuacao,maxS):(r[h]||"");return`"${String(v).replace(/"/g,'""')}"`;}).join(","));
+  const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,\uFEFF"+encodeURIComponent([headers.join(","),...rows].join("\n"));a.download=`escudo-digital-${new Date().toISOString().slice(0,10)}.csv`;a.click();
 }
 
 // ============================================================
 // TOKENS
 // ============================================================
-function generateToken(prefix) {
-  const c="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let r=""; for(let i=0;i<16;i++) r+=c[Math.floor(Math.random()*c.length)];
-  return (prefix||"cliente")+"-"+r;
-}
-function getBaseUrl() { const d=document.getElementById("cfgMainDomain")?.value||CFG.mainDomain; return "https://"+d+"/index.html?token="; }
-function updateTokenUrls() { renderTokens(); }
-function copyToClipboard(text, label) {
-  navigator.clipboard.writeText(text).then(()=>{
-    const t=document.getElementById("copyToast"); t.textContent=(label||"Copiado")+"!"; t.classList.add("show");
-    setTimeout(()=>t.classList.remove("show"),2000);
-  });
-}
-function renderTokens() {
-  const list=document.getElementById("tokensList"); list.innerHTML="";
+function generateToken(prefix){const c="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";let r="";for(let i=0;i<16;i++)r+=c[Math.floor(Math.random()*c.length)];return(prefix||"cliente")+"-"+r;}
+function getBaseUrl(){const d=document.getElementById("cfgMainDomain")?.value||CFG.mainDomain;return"https://"+d+"/index.html?token=";}
+function copyToClipboard(text,label){navigator.clipboard.writeText(text).then(()=>{const t=document.getElementById("copyToast");t.textContent=(label||"Copiado")+"!";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);});}
+function renderTokens(){
+  const list=document.getElementById("tokensList");list.innerHTML="";
   const base=getBaseUrl();
-  document.getElementById("infoBaseUrl").textContent=base+"TOKEN";
+  const infoEl=document.getElementById("infoBaseUrl");if(infoEl)infoEl.textContent=base+"TOKEN";
   CFG.tokens.forEach((t,i)=>{
-    const url=base+t.token;
-    const div=document.createElement("div"); div.className="token-card";
-    div.innerHTML=`
-      <div style="display:flex;gap:8px;align-items:center">
-        <input class="field-input" value="${t.clientName}" style="font-weight:500;flex:1" onchange="CFG.tokens[${i}].clientName=this.value" />
-        <span class="token-badge ${t.active?'active':'revoked'}">${t.active?'ativo':'revogado'}</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <div class="token-value" onclick="copyToClipboard('${t.token}','Token')"><i class="ti ti-key" style="font-size:11px;opacity:.5"></i> ${t.token}</div>
-      </div>
-      <div class="token-url">${url}</div>
-      <div class="token-actions">
-        <button class="token-btn success" onclick="copyToClipboard('${url}','Link')"><i class="ti ti-copy"></i> Copiar link</button>
-        <button class="token-btn" onclick="regenToken(${i})"><i class="ti ti-refresh"></i> Novo token</button>
-        <button class="token-btn ${t.active?'danger':''}" onclick="toggleToken(${i})">${t.active?'<i class="ti ti-ban"></i> Revogar':'<i class="ti ti-check"></i> Reativar'}</button>
-        <button class="token-btn danger" onclick="removeToken(${i})"><i class="ti ti-trash"></i></button>
-      </div>`;
+    const url=base+t.token;const div=document.createElement("div");div.className="token-card";
+    div.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><input class="field-input" value="${t.clientName}" style="font-weight:500;flex:1" onchange="CFG.tokens[${i}].clientName=this.value" /><span class="token-badge ${t.active?'active':'revoked'}">${t.active?'ativo':'revogado'}</span></div><div class="token-value" onclick="copyToClipboard('${t.token}','Token')"><i class="ti ti-key" style="font-size:11px;opacity:.5"></i> ${t.token}</div><div class="token-url">${url}</div><div class="token-actions"><button class="token-btn success" onclick="copyToClipboard('${url}','Link')"><i class="ti ti-copy"></i> Copiar link</button><button class="token-btn" onclick="regenToken(${i})"><i class="ti ti-refresh"></i> Novo token</button><button class="token-btn ${t.active?'danger':''}" onclick="toggleToken(${i})">${t.active?'<i class="ti ti-ban"></i> Revogar':'<i class="ti ti-check"></i> Reativar'}</button><button class="token-btn danger" onclick="removeToken(${i})"><i class="ti ti-trash"></i></button></div>`;
     list.appendChild(div);
   });
 }
-function addToken() { CFG.tokens.push({token:generateToken("cliente"),clientName:"Novo cliente",active:true}); renderTokens(); setTimeout(()=>document.getElementById("tokensList").lastElementChild.scrollIntoView({behavior:"smooth"}),100); }
-function regenToken(i) { const p=CFG.tokens[i].clientName.toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"").substring(0,12); CFG.tokens[i].token=generateToken(p); renderTokens(); showSaveMsg("Token regenerado. Distribua o novo link.","#e67e22"); }
-function toggleToken(i) { CFG.tokens[i].active=!CFG.tokens[i].active; renderTokens(); }
-function removeToken(i) { if(!confirm("Excluir este token?"))return; CFG.tokens.splice(i,1); renderTokens(); }
+function addToken(){CFG.tokens.push({token:generateToken("cliente"),clientName:"Novo cliente",active:true});renderTokens();setTimeout(()=>document.getElementById("tokensList").lastElementChild.scrollIntoView({behavior:"smooth"}),100);}
+function regenToken(i){const p=CFG.tokens[i].clientName.toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"").substring(0,12);CFG.tokens[i].token=generateToken(p);renderTokens();showSaveMsg("Token regenerado.","#e67e22");}
+function toggleToken(i){CFG.tokens[i].active=!CFG.tokens[i].active;renderTokens();}
+function removeToken(i){if(!confirm("Excluir?"))return;CFG.tokens.splice(i,1);renderTokens();}
 
 // ============================================================
-// PAINEL ADMIN
+// ADMIN
 // ============================================================
-function checkGate() {
-  const p=document.getElementById("gatePass").value;
-  if(p===CFG.adminPass){showScreen("adminPanel");renderTokens();renderScenarios();}
-  else{document.getElementById("gateErr").textContent="Senha incorreta.";setTimeout(()=>document.getElementById("gateErr").textContent="",2000);}
-}
-function changePass() {
-  const c=document.getElementById("secCurrent").value,n=document.getElementById("secNew").value,cf=document.getElementById("secConfirm").value,m=document.getElementById("secMsg");
-  if(c!==CFG.adminPass){m.style.color="#c0392b";m.textContent="Senha atual incorreta.";return;}
-  if(n.length<4){m.style.color="#c0392b";m.textContent="Mínimo 4 caracteres.";return;}
-  if(n!==cf){m.style.color="#c0392b";m.textContent="Senhas não coincidem.";return;}
-  CFG.adminPass=n;m.style.color="#25D366";m.textContent="Senha alterada!";
-  ["secCurrent","secNew","secConfirm"].forEach(id=>document.getElementById(id).value="");
-  setTimeout(()=>m.textContent="",3000);
-}
-function showTab(id,btn){
-  document.querySelectorAll(".admin-tab").forEach(t=>t.classList.remove("active"));
-  document.querySelectorAll(".side-btn").forEach(b=>b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  if(btn)btn.classList.add("active");
-  if(id==="tabDash") loadDashboard();
-}
-function readCFGFromPanel(){
+function checkGate(){const p=document.getElementById("gatePass").value;if(p===CFG.adminPass){showScreen("adminPanel");renderTokens();renderScenarios();}else{document.getElementById("gateErr").textContent="Senha incorreta.";setTimeout(()=>document.getElementById("gateErr").textContent="",2000);}}
+function changePass(){const c=document.getElementById("secCurrent").value,n=document.getElementById("secNew").value,cf=document.getElementById("secConfirm").value,m=document.getElementById("secMsg");if(c!==CFG.adminPass){m.style.color="#c0392b";m.textContent="Senha atual incorreta.";return;}if(n.length<4){m.style.color="#c0392b";m.textContent="Mínimo 4 caracteres.";return;}if(n!==cf){m.style.color="#c0392b";m.textContent="Senhas não coincidem.";return;}CFG.adminPass=n;m.style.color="#25D366";m.textContent="Senha alterada!";["secCurrent","secNew","secConfirm"].forEach(id=>document.getElementById(id).value="");setTimeout(()=>m.textContent="",3000);}
+function showTab(id,btn){document.querySelectorAll(".admin-tab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".side-btn").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");if(btn)btn.classList.add("active");if(id==="tabDash")loadDashboard();}
+function saveConfig(){
   CFG.mainDomain=document.getElementById("cfgMainDomain")?.value||CFG.mainDomain;
-  CFG.appName=document.getElementById("cfgAppName").value||"Defenda-se";
-  CFG.appSub=document.getElementById("cfgAppSub").value||"";
-  CFG.logo=document.getElementById("cfgLogo").value||"";
-  CFG.color=document.getElementById("cfgColorHex").value||"#25D366";
-  CFG.btnText=document.getElementById("cfgBtnTextHex").value||"#000000";
-  CFG.bg=document.getElementById("cfgBgHex").value||"#0a0a0a";
-  CFG.textColor=document.getElementById("cfgTextHex").value||"#ffffff";
-  CFG.desc=document.getElementById("cfgDesc").value||"";
-  CFG.s1n=document.getElementById("cfgS1n").value; CFG.s1l=document.getElementById("cfgS1l").value;
-  CFG.s2n=document.getElementById("cfgS2n").value; CFG.s2l=document.getElementById("cfgS2l").value;
-  CFG.s3n=document.getElementById("cfgS3n").value; CFG.s3l=document.getElementById("cfgS3l").value;
-  CFG.certFooter=document.getElementById("cfgCertFooter").value;
+  CFG.appName=document.getElementById("cfgAppName")?.value||CFG.appName;
+  CFG.tagline=document.getElementById("cfgTagline")?.value||CFG.tagline;
+  CFG.desc=document.getElementById("cfgDesc")?.value||CFG.desc;
+  CFG.color=document.getElementById("cfgColorHex")?.value||CFG.color;
+  CFG.btnText=document.getElementById("cfgBtnTextHex")?.value||CFG.btnText;
+  CFG.certFooter=document.getElementById("cfgCertFooter")?.value||CFG.certFooter;
+  applyTheme();showSaveMsg("Salvo!","#25D366");
 }
-function saveConfig(){readCFGFromPanel();applyTheme();showSaveMsg("Configurações salvas!","#25D366");}
-function previewApp(){readCFGFromPanel();applyTheme();showScreen("home");}
-function showSaveMsg(t,c){const m=document.getElementById("saveMsg");m.textContent=t;m.style.color=c||"#25D366";setTimeout(()=>m.textContent="",3500);}
+function showSaveMsg(t,c){const m=document.getElementById("saveMsg");m.textContent=t;m.style.color=c||"#25D366";setTimeout(()=>m.textContent="",3000);}
 function syncColor(cId,hId){document.getElementById(hId).value=document.getElementById(cId).value;}
 function syncHex(hId,cId){const v=document.getElementById(hId).value;if(/^#[0-9A-Fa-f]{6}$/.test(v))document.getElementById(cId).value=v;}
 
-// ============================================================
 // CENÁRIOS
-// ============================================================
 function renderScenarios(){const l=document.getElementById("scenariosList");l.innerHTML="";CFG.scenarios.forEach((s,i)=>l.appendChild(buildScCard(s,i)));}
 function buildScCard(s,i){
   const card=document.createElement("div");card.className="sc-card";
-  card.innerHTML=`
-    <div class="sc-card-header"><div class="sc-card-title">Cenário ${i+1}</div><button class="sc-del-btn" onclick="removeScenario(${i})">✕</button></div>
+  card.innerHTML=`<div class="sc-card-header"><div class="sc-card-title">Cenário ${i+1}: ${s.name}</div><button class="sc-del-btn" onclick="removeScenario(${i})">✕</button></div>
     <div class="field-label">Nome</div><input class="field-input" style="margin-bottom:8px" value="${s.name}" onchange="CFG.scenarios[${i}].name=this.value" />
     <div class="field-label">Tag</div><input class="field-input" style="margin-bottom:8px" value="${s.tag}" onchange="CFG.scenarios[${i}].tag=this.value" />
-    <div class="field-row" style="margin-bottom:8px">
-      <div><div class="field-label">Remetente</div><input class="field-input" value="${s.sender}" onchange="CFG.scenarios[${i}].sender=this.value" /></div>
-      <div><div class="field-label">Sigla avatar</div><input class="field-input" value="${s.avatar}" maxlength="3" onchange="CFG.scenarios[${i}].avatar=this.value" /></div>
-    </div>
+    <div class="field-row" style="margin-bottom:8px"><div><div class="field-label">Remetente</div><input class="field-input" value="${s.sender}" onchange="CFG.scenarios[${i}].sender=this.value" /></div><div><div class="field-label">Chave avatar</div><input class="field-input" value="${s.avatarKey||''}" onchange="CFG.scenarios[${i}].avatarKey=this.value" /></div></div>
     <div class="field-label">Mensagem 1</div><textarea class="field-textarea" style="margin-bottom:8px" onchange="CFG.scenarios[${i}].msgs[0]=this.value">${s.msgs[0]}</textarea>
     <div class="field-label">Mensagem 2</div><textarea class="field-textarea" style="margin-bottom:8px" onchange="CFG.scenarios[${i}].msgs[1]=this.value">${s.msgs[1]||""}</textarea>
     <div class="field-label">Opções</div>
-    <div class="choices-list">${s.choices.map((c,j)=>`
-      <div class="choice-row">
-        <select class="choice-type" onchange="CFG.scenarios[${i}].choices[${j}].ok=this.value==='ok';CFG.scenarios[${i}].choices[${j}].partial=this.value==='partial'">
-          <option value="ok" ${c.ok?"selected":""}>✓ Certo</option>
-          <option value="partial" ${c.partial?"selected":""}>~ Parcial</option>
-          <option value="bad" ${!c.ok&&!c.partial?"selected":""}>✕ Errado</option>
-        </select>
-        <textarea class="field-textarea" style="min-height:40px;flex:1" onchange="CFG.scenarios[${i}].choices[${j}].t=this.value">${c.t}</textarea>
-      </div>`).join("")}</div>
+    <div class="choices-list">${s.choices.map((c,j)=>`<div class="choice-row"><select class="choice-type" onchange="CFG.scenarios[${i}].choices[${j}].ok=this.value==='ok';CFG.scenarios[${i}].choices[${j}].partial=this.value==='partial'"><option value="ok" ${c.ok?"selected":""}>✓ Certo</option><option value="partial" ${c.partial?"selected":""}>~ Parcial</option><option value="bad" ${!c.ok&&!c.partial?"selected":""}>✕ Errado</option></select><textarea class="field-textarea" style="min-height:40px;flex:1" onchange="CFG.scenarios[${i}].choices[${j}].t=this.value">${c.t}</textarea></div>`).join("")}</div>
     <button class="btn-add-choice" onclick="addChoice(${i})">+ Opção</button>
     <div style="margin-top:10px">
       <div class="field-label">Feedback correto — título</div><input class="field-input" style="margin-bottom:6px" value="${s.fb.good.ti}" onchange="CFG.scenarios[${i}].fb.good.ti=this.value" />
@@ -854,54 +847,51 @@ function buildScCard(s,i){
 }
 function addChoice(i){CFG.scenarios[i].choices.push({t:"Nova opção",ok:false,partial:false});renderScenarios();}
 function removeScenario(i){if(CFG.scenarios.length<=1){alert("Mínimo 1 cenário.");return;}CFG.scenarios.splice(i,1);renderScenarios();}
-function addScenario(){
-  if(CFG.scenarios.length>=8){alert("Máximo 8 cenários.");return;}
-  CFG.scenarios.push({name:"Novo cenário",tag:"Tática",sender:"Contato",avatar:"??",color:"#555",msgs:["Mensagem 1.","Mensagem 2."],choices:[{t:"Resposta correta",ok:true,partial:false},{t:"Resposta errada",ok:false,partial:false}],fb:{good:{ti:"Correto!",tx:"Explique."},partial:{ti:"Quase.",tx:"Explique o risco."},bad:{ti:"Cuidado!",tx:"Explique o golpe."}}});
-  renderScenarios();
-  setTimeout(()=>document.getElementById("scenariosList").lastElementChild.scrollIntoView({behavior:"smooth"}),100);
-}
+function addScenario(){if(CFG.scenarios.length>=8){alert("Máximo 8.");return;}CFG.scenarios.push({name:"Novo cenário",tag:"Tática",sender:"Contato",avatarKey:"status",color:"#555",msgs:["Mensagem 1.","Mensagem 2."],choices:[{t:"Resposta correta",ok:true,partial:false},{t:"Resposta errada",ok:false,partial:false}],fb:{good:{ti:"Correto!",tx:"Explique."},partial:{ti:"Quase.",tx:"Risco."},bad:{ti:"Cuidado!",tx:"Golpe."}}});renderScenarios();setTimeout(()=>document.getElementById("scenariosList").lastElementChild.scrollIntoView({behavior:"smooth"}),100);}
 
 // ============================================================
 // TEMA
 // ============================================================
 function applyTheme(){
-  const home=document.getElementById("home"); home.style.background=CFG.bg; home.style.color=CFG.textColor;
-  document.getElementById("homeAppName").textContent=CFG.appName;
-  document.getElementById("homeAppSub").textContent=CFG.appSub?" — "+CFG.appSub:"";
-  document.getElementById("homeDesc").textContent=CFG.desc;
-  document.getElementById("homeDesc").style.color=CFG.textColor+"99";
-  const logo=document.getElementById("homeLogo");
-  if(CFG.logo){logo.innerHTML=`<img src="${CFG.logo}" style="width:68px;height:68px;object-fit:contain;border-radius:50%">`;}
-  else{logo.style.background=CFG.color;logo.innerHTML=`<i class="ti ti-shield-check" style="font-size:32px;color:${CFG.btnText}"></i>`;}
-  document.getElementById("homeStats").innerHTML=`
-    <div class="stat-box" style="background:${CFG.color}22"><div class="stat-num" style="color:${CFG.color}">${CFG.s1n}</div><div class="stat-lbl" style="color:${CFG.textColor}66">${CFG.s1l}</div></div>
-    <div class="stat-box" style="background:${CFG.color}22"><div class="stat-num" style="color:${CFG.color}">${CFG.s2n}</div><div class="stat-lbl" style="color:${CFG.textColor}66">${CFG.s2l}</div></div>
-    <div class="stat-box" style="background:${CFG.color}22"><div class="stat-num" style="color:${CFG.color}">${CFG.s3n}</div><div class="stat-lbl" style="color:${CFG.textColor}66">${CFG.s3l}</div></div>`;
-  const ni=document.getElementById("playerName"); ni.style.background=CFG.color+"22"; ni.style.border=`0.5px solid ${CFG.color}44`; ni.style.color=CFG.textColor;
-  document.getElementById("btnStart").style.background=CFG.color; document.getElementById("btnStart").style.color=CFG.btnText;
+  document.getElementById("landingTitle").innerHTML=`${CFG.appName.split(' ')[0]}<br><span style="color:${CFG.color}">${CFG.appName.split(' ').slice(1).join(' ')}</span>`;
+  document.getElementById("landingDesc").textContent=CFG.desc;
+  document.getElementById("btnIniciar").style.background=CFG.color;
+  document.getElementById("btnIniciar").style.color=CFG.btnText;
   document.getElementById("progFill").style.background=CFG.color;
   document.getElementById("scoreDisplay").style.color=CFG.color;
-  document.getElementById("btnNext").style.background=CFG.color; document.getElementById("btnNext").style.color=CFG.btnText;
-  document.getElementById("result").style.background=CFG.bg; document.getElementById("result").style.color=CFG.textColor;
-  document.getElementById("resScore").style.color=CFG.color;
-  document.getElementById("btnCert").style.background=CFG.color; document.getElementById("btnCert").style.color=CFG.btnText;
-  document.getElementById("breakdown").style.background=CFG.color+"12";
-  document.body.style.background=CFG.bg;
+  document.getElementById("btnNext").style.background=CFG.color;
+  document.getElementById("btnNext").style.color=CFG.btnText;
 }
 
 // ============================================================
 // JOGO
 // ============================================================
 function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");}
-function toggleSound(){soundOn=!soundOn;const t=document.getElementById("soundTrack");t.classList.toggle("on",soundOn);t.style.background=soundOn?CFG.color:"#333";document.getElementById("soundLabel").textContent=soundOn?"Sons ativados":"Sons desativados";}
+function toggleSound(){soundOn=!soundOn;const t=document.getElementById("soundTrack");t.classList.toggle("on",soundOn);t.style.background=soundOn?CFG.color:"#2a2a2a";document.getElementById("soundLabel").textContent=soundOn?"Sons ativados":"Sons desativados";}
 function playSound(type){
-  if(!soundOn)return;
-  try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);
-    if(type==="recv"){o.frequency.setValueAtTime(880,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(660,audioCtx.currentTime+.12);g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);o.start();o.stop(audioCtx.currentTime+.18);}
-    else{o.frequency.setValueAtTime(660,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(880,audioCtx.currentTime+.1);g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.14);o.start();o.stop(audioCtx.currentTime+.14);}
-  }catch(e){}
+  if(!soundOn) return;
+  try {
+    if(!audioCtx) audioCtx = new(window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    if(type === "recv"){
+      o.frequency.setValueAtTime(880, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(660, audioCtx.currentTime + 0.12);
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      o.start(); o.stop(audioCtx.currentTime + 0.18);
+    } else {
+      o.frequency.setValueAtTime(660, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+      g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      o.start(); o.stop(audioCtx.currentTime + 0.14);
+    }
+  } catch(e) {}
 }
+
+
+
 function startGame(){
   playerName=document.getElementById("playerName").value.trim();
   if(!playerName){document.getElementById("playerName").style.borderColor="#c0392b";return;}
@@ -909,9 +899,13 @@ function startGame(){
   document.getElementById("scTotal").textContent=CFG.scenarios.length;
   document.getElementById("scoreDisplay").textContent="0";
   document.getElementById("progFill").style.width="0%";
-  showScreen("simulator");loadScenario(0);
+  renderContacts(-1);
+  showScreen("simulator");
+  loadScenario(0);
 }
+
 function nowTime(){const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0");}
+
 function loadScenario(idx){
   const s=CFG.scenarios[idx];
   document.getElementById("scNum").textContent=idx+1;
@@ -919,7 +913,20 @@ function loadScenario(idx){
   document.getElementById("scTag").textContent=s.tag;
   document.getElementById("senderName").textContent=s.sender;
   document.getElementById("senderSub").textContent="online agora";
-  const av=document.getElementById("senderAv"); av.textContent=s.avatar; av.style.background=s.color||CFG.color;
+  renderContacts(idx);
+
+  // Avatar
+  const avEl=document.getElementById("simAv");
+  const avUrl=AVATARS[s.avatarKey]||"";
+  if(avUrl){
+    avEl.className="sim-av";
+    avEl.innerHTML=`<img src="${avUrl}" style="width:36px;height:36px;border-radius:50%;object-fit:cover" onerror="this.parentElement.innerHTML='${s.sender.charAt(0)}';this.parentElement.className='sim-av-placeholder';this.parentElement.style.background='${s.color||CFG.color}'" />`;
+  } else {
+    avEl.className="sim-av-placeholder";
+    avEl.style.background=s.color||CFG.color;
+    avEl.textContent=s.sender.charAt(0);
+  }
+
   const msgs=document.getElementById("chatMessages");
   msgs.innerHTML='<div class="typing-bubble" id="typingBubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
   document.getElementById("choicesPanel").innerHTML="";
@@ -937,6 +944,7 @@ function loadScenario(idx){
     delay+=1400+Math.min(m.length*15,1500);
   });
 }
+
 function showTyping(v){const tb=document.getElementById("typingBubble");if(!tb)return;tb.className="typing-bubble"+(v?" on":"");if(v)document.getElementById("chatMessages").appendChild(tb);document.getElementById("chatMessages").scrollTop=9999;}
 function addMsg(text,type,time,instant){
   const msgs=document.getElementById("chatMessages"),tb=document.getElementById("typingBubble");
@@ -947,21 +955,20 @@ function addMsg(text,type,time,instant){
     div.innerHTML=timeEl;if(tb)msgs.insertBefore(div,tb);else msgs.appendChild(div);
     playSound("recv");
     const chars=text.split("");const speed=Math.max(15,Math.min(35,1000/chars.length));let i=0;
-    const tw=setInterval(()=>{
-      if(i<chars.length){div.innerHTML=clean.substring(0,i+1).replace(/\n/g,"<br>")+`<span style="color:${CFG.color}">|</span>`+timeEl;i++;msgs.scrollTop=9999;}
-      else{div.innerHTML=clean+timeEl;clearInterval(tw);}
-    },speed);
+    const tw=setInterval(()=>{if(i<chars.length){div.innerHTML=clean.substring(0,i+1).replace(/\n/g,"<br>")+`<span style="color:${CFG.color}">|</span>`+timeEl;i++;msgs.scrollTop=9999;}else{div.innerHTML=clean+timeEl;clearInterval(tw);}},speed);
   } else {
     div.innerHTML=clean+timeEl;if(type==="sent")playSound("sent");
     if(tb)msgs.insertBefore(div,tb);else msgs.appendChild(div);
   }
   msgs.scrollTop=9999;
 }
+
 function showChoices(){
   const s=CFG.scenarios[cur],panel=document.getElementById("choicesPanel");
   panel.innerHTML='<div class="ch-lbl">O que você faz?</div>';
   s.choices.forEach((c,i)=>{const btn=document.createElement("button");btn.className="ch-btn";btn.textContent=c.t;btn.onclick=()=>selectChoice(i);panel.appendChild(btn);});
 }
+
 function selectChoice(idx){
   const s=CFG.scenarios[cur],c=s.choices[idx];
   document.querySelectorAll(".ch-btn").forEach(b=>b.disabled=true);
@@ -975,41 +982,46 @@ function selectChoice(idx){
   addMsg(c.t,"sent",nowTime(),true);
   const fb=s.fb[fbKey]||s.fb.bad;
   document.getElementById("fbBox").className="fb-box on"+(fbKey==="bad"?" bad":fbKey==="partial"?" partial":"");
-  document.getElementById("fbTitle").textContent=fb.ti;document.getElementById("fbText").textContent=fb.tx;
-  const bn=document.getElementById("btnNext");bn.textContent=cur<CFG.scenarios.length-1?"Próximo cenário →":"Ver resultado →";bn.className="btn-next on";
+  document.getElementById("fbTitle").textContent=fb.ti;
+  document.getElementById("fbText").textContent=fb.tx;
+  const bn=document.getElementById("btnNext");
+  bn.textContent=cur<CFG.scenarios.length-1?"Próximo cenário →":"Ver resultado →";
+  bn.className="btn-next on";
 }
+
 function nextScenario(){cur++;if(cur>=CFG.scenarios.length){showResult();return;}loadScenario(cur);}
+
 function showResult(){
   showScreen("result");
   const maxS=CFG.scenarios.length*Math.round(100/CFG.scenarios.length);
   const pct=Math.round(score/maxS*100);
   const level=levelOf(score,maxS);
   let icon,title,desc;
-  if(pct>=80){icon="🛡️";title="Excelente! Você é uma barreira humana.";desc="Sua capacidade de identificar engenharia social está acima da média.";}
+  if(pct>=80){icon="🛡️";title="Missão cumprida! Você é uma barreira humana.";desc="Sua capacidade de identificar engenharia social está acima da média. Continue reforçando essa postura.";}
   else if(pct>=50){icon="⚠️";title="Razoável, mas há pontos cegos.";desc="Você identificou várias táticas, mas em alguns cenários a pressão emocional ainda funcionaria.";}
-  else{icon="🔓";title="Atenção: você é um alvo de alto risco.";desc="Os golpistas exploram exatamente as reações que você teve. O treinamento contínuo é fundamental.";}
+  else{icon="🔓";title="Missão falhou. Você é um alvo de alto risco.";desc="Os golpistas exploram exatamente as reações que você teve. O treinamento contínuo é fundamental.";}
   document.getElementById("resIcon").textContent=icon;
   document.getElementById("resTitle").textContent=title;
   document.getElementById("resScore").textContent=score+" pts";
   document.getElementById("resDesc").textContent=desc;
-  let rows=answers.map((a,i)=>`<div class="brow" style="color:${CFG.textColor}88"><span>${CFG.scenarios[i]?.name||""}</span><span style="color:${a.ok?CFG.color:a.pts>0?"#e67e22":"#c0392b"}">${a.pts} pts</span></div>`).join("");
-  rows+=`<div class="brow" style="color:${CFG.textColor}"><span>Total</span><span>${score} pts</span></div>`;
+  let rows=answers.map((a,i)=>`<div class="brow"><span>${CFG.scenarios[i]?.name||""}</span><span style="color:${a.ok?"#25D366":a.pts>0?"#e67e22":"#c0392b"}">${a.pts} pts</span></div>`).join("");
+  rows+=`<div class="brow"><span>Total</span><span>${score} pts</span></div>`;
   document.getElementById("breakdown").innerHTML=rows;
-  sendResults(playerName, score, level, CFG.scenarios.length, answers);
+  sendResults(playerName,score,level,CFG.scenarios.length,answers);
 }
+
 function generateCert(){
   const maxS=CFG.scenarios.length*Math.round(100/CFG.scenarios.length);
-  const pct=Math.round(score/maxS*100);
   const level=levelOf(score,maxS);
   const today=new Date().toLocaleDateString("pt-BR");
-  document.getElementById("certSeal").style.background=CFG.color;document.getElementById("certSeal").style.color=CFG.btnText;
-  document.getElementById("certSeal").innerHTML='<i class="ti ti-shield-check"></i>';
   document.getElementById("certNameEl").textContent=playerName;
-  document.getElementById("certBodyEl").textContent=`concluiu com êxito o simulador "${CFG.appName}", demonstrando capacidade de identificar táticas de manipulação digital em ambiente simulado.`;
+  document.getElementById("certBodyEl").textContent=`concluiu com êxito a "${CFG.appName}", demonstrando capacidade de identificar táticas de manipulação digital em ambiente simulado.`;
   document.getElementById("certScoreEl").textContent=`Pontuação: ${score} pts — Nível ${level}`;
   const cLine=activeClient?` | ${activeClient.clientName}`:"";
   document.getElementById("certFoot").textContent=`Emitido em ${today}${cLine} | ${CFG.certFooter}`;
   document.getElementById("certWrap").style.display="block";
+  document.getElementById("certSeal").style.background=CFG.color;
+  document.getElementById("certSeal").style.color=CFG.btnText;
   const canvas=document.getElementById("certCanvas"),ctx=canvas.getContext("2d");
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,860,580);
   ctx.fillStyle=CFG.color;ctx.fillRect(0,0,860,10);ctx.fillRect(0,570,860,10);ctx.fillRect(0,10,8,560);
@@ -1017,9 +1029,7 @@ function generateCert(){
   ctx.fillStyle="#555";ctx.font="11px sans-serif";ctx.textAlign="center";ctx.fillText("CERTIFICADO DE CONCLUSÃO — "+CFG.appName.toUpperCase(),430,72);
   ctx.fillStyle="#333";ctx.font="13px sans-serif";ctx.fillText("Certificamos que",430,112);
   ctx.fillStyle="#111";ctx.font="bold 30px sans-serif";ctx.fillText(playerName,430,155);
-  ctx.fillStyle="#555";ctx.font="13px sans-serif";
-  ctx.fillText(`concluiu o simulador "${CFG.appName}", demonstrando capacidade de`,430,195);
-  ctx.fillText("identificar táticas de manipulação digital em ambiente simulado.",430,217);
+  ctx.fillStyle="#555";ctx.font="13px sans-serif";ctx.fillText(`concluiu a "${CFG.appName}", demonstrando capacidade de`,430,195);ctx.fillText("identificar táticas de manipulação digital em ambiente simulado.",430,217);
   ctx.fillStyle=CFG.color;ctx.font="bold 40px sans-serif";ctx.fillText(`${score} pts`,430,285);
   ctx.fillStyle="#888";ctx.font="13px sans-serif";ctx.fillText(`Nível ${level} | ${today}`,430,315);
   ctx.beginPath();ctx.arc(430,415,50,0,Math.PI*2);ctx.fillStyle="#eee";ctx.fill();ctx.strokeStyle=CFG.color;ctx.lineWidth=3;ctx.stroke();
@@ -1027,16 +1037,18 @@ function generateCert(){
   ctx.fillStyle="#bbb";ctx.font="11px sans-serif";ctx.fillText(CFG.certFooter,430,520);
   setTimeout(()=>{const l=document.createElement("a");l.download=`certificado-${playerName.replace(/\s+/g,"-").toLowerCase()}.png`;l.href=canvas.toDataURL("image/png");l.click();},200);
 }
-function restartGame(){cur=0;score=0;answers=[];document.getElementById("certWrap").style.display="none";showScreen("home");}
 
-document.getElementById("playerName").addEventListener("input",function(){this.style.borderColor=this.value.trim()?CFG.color:"#c0392b";document.getElementById("btnStart").disabled=!this.value.trim();});
+function restartGame(){cur=0;score=0;answers=[];document.getElementById("certWrap").style.display="none";renderContacts(-1);showScreen("landing");}
+
+document.getElementById("playerName").addEventListener("input",function(){this.style.borderColor=this.value.trim()?CFG.color:"#c0392b";document.getElementById("btnIniciar").disabled=!this.value.trim();});
 document.getElementById("gatePass").addEventListener("keydown",e=>{if(e.key==="Enter")checkGate();});
 
 // ============================================================
 // INIT
 // ============================================================
 applyTheme();
-if(checkTokenAccess()) showScreen("home");
+renderContacts(-1);
+if(checkTokenAccess()) showScreen("landing");
 </script>
 </body>
 </html>
